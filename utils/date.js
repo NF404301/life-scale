@@ -18,6 +18,18 @@ function getYear(value) {
   return date ? `${date.getFullYear()}` : "未知年份";
 }
 
+function isSameMonthDay(value, target = new Date()) {
+  const date = parseDate(value);
+  if (!date) return false;
+  return date.getMonth() === target.getMonth() && date.getDate() === target.getDate();
+}
+
+function isBeforeYear(value, target = new Date()) {
+  const date = parseDate(value);
+  if (!date) return false;
+  return date.getFullYear() < target.getFullYear();
+}
+
 function calculateAge(birthday, eventDate) {
   const birth = parseDate(birthday);
   const event = parseDate(eventDate);
@@ -78,5 +90,7 @@ module.exports = {
   calculateAge,
   formatDate,
   getYear,
+  isBeforeYear,
+  isSameMonthDay,
   yearsSince
 };

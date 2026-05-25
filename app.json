@@ -2,6 +2,7 @@
   "pages": [
     "pages/timeline/timeline",
     "pages/overview/overview",
+    "pages/progress/progress",
     "pages/map/map",
     "pages/profile/profile",
     "pages/detail/detail",
@@ -30,6 +31,10 @@
         "text": "概览"
       },
       {
+        "pagePath": "pages/progress/progress",
+        "text": "进度"
+      },
+      {
         "pagePath": "pages/map/map",
         "text": "地图"
       },
@@ -42,4 +47,3 @@
   "style": "v2",
   "sitemapLocation": "sitemap.json"
 }
-

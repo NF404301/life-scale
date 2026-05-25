@@ -1,0 +1,102 @@
+<view class="page">
+  <view wx:if="{{progress}}" class="section">
+    <view class="progress-hero">
+      <view>
+        <view class="hero-kicker">TIME INDEX</view>
+        <view class="hero-title">时间进度</view>
+        <view class="hero-date">{{progress.todayText}}</view>
+      </view>
+      <view class="hero-percent">{{progress.year.percent}}%</view>
+    </view>
+
+    <view class="metric-strip">
+      <view class="metric">
+        <view class="metric-value">{{progress.week.percent}}%</view>
+        <view class="metric-label">本周</view>
+      </view>
+      <view class="metric">
+        <view class="metric-value">{{progress.month.percent}}%</view>
+        <view class="metric-label">本月</view>
+      </view>
+      <view class="metric">
+        <view class="metric-value">{{progress.year.percent}}%</view>
+        <view class="metric-label">今年</view>
+      </view>
+    </view>
+
+    <view class="archive-card progress-card compact-card">
+      <view class="card-head">
+        <view>
+          <view class="progress-title">{{progress.week.title}}</view>
+          <view class="meta">{{progress.week.current}} / {{progress.week.total}} · {{progress.week.percent}}%</view>
+        </view>
+        <view class="progress-number">{{progress.week.percent}}%</view>
+      </view>
+      <view class="progress-grid week-grid labeled-grid">
+        <view wx:for="{{progress.week.cells}}" wx:key="value" class="progress-cell {{item.status}}">
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="archive-card progress-card compact-card">
+      <view class="card-head">
+        <view>
+          <view class="progress-title">{{progress.month.title}}</view>
+          <view class="meta">{{progress.month.current}} / {{progress.month.total}} · {{progress.month.percent}}%</view>
+        </view>
+        <view class="progress-number">{{progress.month.percent}}%</view>
+      </view>
+      <view class="progress-grid month-grid day-grid">
+        <view wx:for="{{progress.month.cells}}" wx:key="value" class="progress-cell {{item.status}}">
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="archive-card progress-card compact-card">
+      <view class="card-head">
+        <view>
+          <view class="progress-title">{{progress.year.title}}</view>
+          <view class="meta">{{progress.year.current}} / {{progress.year.total}} · {{progress.year.percent}}%</view>
+        </view>
+        <view class="progress-number">{{progress.year.percent}}%</view>
+      </view>
+      <view class="progress-grid year-grid">
+        <view wx:for="{{progress.year.cells}}" wx:key="value" class="progress-cell {{item.status}}">
+          <text wx:if="{{item.isMonthStart}}" class="month-mark">{{item.monthLabel}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="legend">
+      <view><text class="legend-box done"></text>已过</view>
+      <view><text class="legend-box current"></text>当前</view>
+      <view><text class="legend-box future"></text>未到</view>
+    </view>
+
+    <view class="archive-card today-card compact-card">
+      <view class="card-head">
+        <view>
+          <view class="progress-title">历史上的今天</view>
+          <view class="meta">查看过去每一年今天发生过的已记录事件</view>
+        </view>
+      </view>
+
+      <view wx:if="{{loadingToday}}" class="today-empty">正在翻阅档案...</view>
+      <view wx:elif="{{todayMoments.length === 0}}" class="today-empty">过去的今天暂时没有记录。</view>
+      <view wx:else class="today-list">
+        <view wx:for="{{todayMoments}}" wx:key="_id" class="today-item" data-id="{{item._id}}" bindtap="goDetail">
+          <view class="today-year">{{item.date.slice(0, 4)}}</view>
+          <view class="today-body">
+            <view class="today-title">{{item.title}}</view>
+            <view class="meta">{{item.displayDate}} · {{item.since}}{{item.age ? ' · ' + item.age : ''}}</view>
+            <view wx:if="{{item.location}}" class="today-location">{{item.location}}</view>
+            <view wx:if="{{item.description}}" class="today-summary">{{item.description}}</view>
+            <view class="today-stars">{{item.starText}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

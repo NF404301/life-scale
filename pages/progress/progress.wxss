@@ -1,0 +1,263 @@
+.section {
+  margin-top: 0;
+}
+
+.progress-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28rpx;
+  padding: 34rpx 30rpx;
+  border-radius: 8rpx;
+  background: #202124;
+  color: #fffdf8;
+  box-shadow: 0 16rpx 34rpx rgba(32, 33, 36, 0.16);
+}
+
+.hero-kicker {
+  color: #c9bda8;
+  font-size: 20rpx;
+  letter-spacing: 0;
+}
+
+.hero-title {
+  margin-top: 8rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hero-date {
+  margin-top: 10rpx;
+  color: #d9d1c4;
+  font-size: 26rpx;
+}
+
+.hero-percent {
+  color: #d4b56a;
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14rpx;
+  margin-top: 18rpx;
+}
+
+.metric {
+  padding: 22rpx 12rpx;
+  border: 1rpx solid #dfd6c8;
+  border-radius: 8rpx;
+  background: #fffdf8;
+  text-align: center;
+}
+
+.metric-value {
+  color: #202124;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.metric-label {
+  margin-top: 6rpx;
+  color: #77716a;
+  font-size: 22rpx;
+}
+
+.progress-card {
+  margin-top: 22rpx;
+  margin-bottom: 0;
+}
+
+.compact-card {
+  padding: 24rpx;
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.progress-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.progress-number {
+  color: #8a6f35;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.progress-grid {
+  display: grid;
+  gap: 8rpx;
+}
+
+.week-grid,
+.month-grid {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.year-grid {
+  grid-template-columns: repeat(21, 1fr);
+  gap: 6rpx;
+}
+
+.progress-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42rpx;
+  border: 1rpx solid #d7cdbc;
+  border-radius: 4rpx;
+  color: #6f6a63;
+  font-size: 20rpx;
+  line-height: 1;
+}
+
+.labeled-grid .progress-cell {
+  aspect-ratio: 1.15;
+}
+
+.day-grid .progress-cell {
+  min-height: 38rpx;
+  font-size: 20rpx;
+}
+
+.year-grid .progress-cell {
+  min-height: 18rpx;
+  border-radius: 3rpx;
+  font-size: 0;
+}
+
+.year-grid .month-mark {
+  color: inherit;
+  font-size: 14rpx;
+  transform: scale(0.72);
+  white-space: nowrap;
+}
+
+.progress-cell.done {
+  border-color: #8a6f35;
+  background: #8a6f35;
+  color: #fffdf8;
+}
+
+.progress-cell.current {
+  border-color: #202124;
+  background: #202124;
+  color: #fffdf8;
+}
+
+.progress-cell.future {
+  background: #eee6d9;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-top: 20rpx;
+  color: #77716a;
+  font-size: 24rpx;
+}
+
+.legend view {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legend-box {
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 4rpx;
+}
+
+.legend-box.done {
+  background: #8a6f35;
+}
+
+.legend-box.current {
+  background: #202124;
+}
+
+.legend-box.future {
+  background: #eee6d9;
+  border: 1rpx solid #d7cdbc;
+}
+
+.today-card {
+  margin-top: 26rpx;
+}
+
+.today-empty {
+  padding: 42rpx 0 16rpx;
+  color: #77716a;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.today-list {
+  border-top: 1rpx solid #eee6d9;
+}
+
+.today-item {
+  display: flex;
+  gap: 22rpx;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #eee6d9;
+}
+
+.today-item:last-child {
+  border-bottom: 0;
+}
+
+.today-year {
+  width: 92rpx;
+  color: #8a6f35;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.today-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.today-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.today-location {
+  margin-top: 8rpx;
+  color: #4d4943;
+  font-size: 25rpx;
+}
+
+.today-summary {
+  display: -webkit-box;
+  margin-top: 8rpx;
+  overflow: hidden;
+  color: #4d4943;
+  font-size: 25rpx;
+  line-height: 1.55;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.today-stars {
+  margin-top: 8rpx;
+  color: #8a6f35;
+  font-size: 22rpx;
+}

@@ -97,7 +97,7 @@ h1 {
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   padding: 18px 18px 0;
 }
@@ -239,6 +239,241 @@ label select {
   border-radius: 4px;
   color: #5b5144;
   font-size: 12px;
+}
+
+.progress-card {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+.progress-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 18px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: 0 18px 34px rgba(32, 33, 36, 0.16);
+}
+
+.hero-kicker {
+  color: #c9bda8;
+  font-size: 11px;
+}
+
+.hero-title {
+  margin: 5px 0 0;
+  font-size: 28px;
+  line-height: 1.12;
+}
+
+.hero-date {
+  margin-top: 8px;
+  color: #d9d1c4;
+  font-size: 14px;
+}
+
+.hero-percent {
+  color: #d4b56a;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.metric {
+  padding: 13px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  text-align: center;
+}
+
+.metric-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.metric-label {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.compact-card {
+  padding: 14px;
+}
+
+.progress-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.progress-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.progress-number {
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.progress-grid {
+  display: grid;
+  gap: 5px;
+}
+
+.week-grid,
+.month-grid {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.year-grid {
+  grid-template-columns: repeat(21, 1fr);
+}
+
+.progress-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  border: 1px solid #d7cdbc;
+  border-radius: 4px;
+  background: #eee6d9;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.labeled-grid .progress-cell {
+  aspect-ratio: 1.15;
+}
+
+.day-grid .progress-cell {
+  min-height: 27px;
+}
+
+.year-day-grid {
+  gap: 3px;
+}
+
+.year-day-grid .progress-cell {
+  min-height: 12px;
+  border-radius: 3px;
+  font-size: 7px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.progress-cell.done {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--card);
+}
+
+.progress-cell.current {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--card);
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend .done i {
+  background: var(--gold);
+}
+
+.legend .current i {
+  background: var(--ink);
+}
+
+.legend .future i {
+  border: 1px solid #d7cdbc;
+  background: #eee6d9;
+}
+
+.today-card {
+  margin-top: 18px;
+}
+
+.today-list {
+  border-top: 1px solid #eee6d9;
+}
+
+.today-item {
+  display: flex;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee6d9;
+}
+
+.today-item:last-child {
+  border-bottom: 0;
+}
+
+.today-year {
+  width: 52px;
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.today-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.today-title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.today-location {
+  margin-top: 7px;
+  color: #4d4943;
+  font-size: 13px;
+}
+
+.today-summary {
+  display: -webkit-box;
+  margin-top: 7px;
+  overflow: hidden;
+  color: #4d4943;
+  font-size: 13px;
+  line-height: 1.55;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .detail-actions {
@@ -395,4 +630,3 @@ label select {
     overflow: hidden;
   }
 }
-

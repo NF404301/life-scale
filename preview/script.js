@@ -42,11 +42,24 @@ const seedMoments = [
     occurrenceName: "完成正式工作",
     importance: 4,
     isMilestone: true
+  },
+  {
+    id: "m5",
+    title: "第一次公开展示个人项目",
+    date: "2021-05-25",
+    location: "深圳",
+    description: "把一个长期打磨的个人项目第一次完整展示给别人，也开始认真看待自己的创造力。",
+    tags: ["作品", "成就", "展示"],
+    occurrenceName: "公开展示个人项目",
+    importance: 5,
+    isMilestone: true
   }
 ];
 
 const state = {
-  view: "timeline",
+  view: ["timeline", "overview", "progress", "map", "profile"].includes(location.hash.slice(1))
+    ? location.hash.slice(1)
+    : "timeline",
   keyword: "",
   selectedId: "",
   profile: JSON.parse(localStorage.getItem("lifescale-v2-profile") || "null") || {
@@ -100,6 +113,94 @@ function yearsSince(value) {
     (now.getMonth() === date.getMonth() && now.getDate() >= date.getDate());
   if (!passed) years -= 1;
   return years <= 0 ? "今年" : `${years}年前`;
+}
+
+function isSameMonthDay(value, target = new Date()) {
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return false;
+  return date.getMonth() === target.getMonth() && date.getDate() === target.getDate();
+}
+
+function isBeforeYear(value, target = new Date()) {
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return false;
+  return date.getFullYear() < target.getFullYear();
+}
+
+function pad(value) {
+  return `${value}`.padStart(2, "0");
+}
+
+function makeProgressCells(total, current, labels) {
+  return Array.from({ length: total }).map((_, index) => {
+    const value = index + 1;
+    const status = value < current ? "done" : value === current ? "current" : "future";
+    return {
+      value,
+      label: labels ? labels[index] : String(value),
+      status
+    };
+  });
+}
+
+function getDayOfYear(date) {
+  const start = new Date(date.getFullYear(), 0, 1);
+  return Math.floor((date - start) / 86400000) + 1;
+}
+
+function makeYearDayCells(now) {
+  const year = now.getFullYear();
+  const total = getDayOfYear(new Date(year, 11, 31));
+  const current = getDayOfYear(now);
+
+  return Array.from({ length: total }).map((_, index) => {
+    const value = index + 1;
+    const day = new Date(year, 0, value);
+    const status = value < current ? "done" : value === current ? "current" : "future";
+    return {
+      value,
+      label: `${day.getMonth() + 1}/${day.getDate()}`,
+      monthLabel: day.getDate() === 1 ? `${day.getMonth() + 1}月` : "",
+      isMonthStart: day.getDate() === 1,
+      status
+    };
+  });
+}
+
+function buildProgress(now = new Date()) {
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const date = now.getDate();
+  const weekIndex = ((now.getDay() + 6) % 7) + 1;
+  const monthDays = new Date(year, month + 1, 0).getDate();
+  const yearDayIndex = getDayOfYear(now);
+  const yearDays = getDayOfYear(new Date(year, 11, 31));
+  const percent = (current, total) => Math.round((current / total) * 100);
+
+  return {
+    todayText: `${year}.${pad(month + 1)}.${pad(date)}`,
+    week: {
+      title: "本周进度",
+      current: weekIndex,
+      total: 7,
+      percent: percent(weekIndex, 7),
+      cells: makeProgressCells(7, weekIndex, ["一", "二", "三", "四", "五", "六", "日"])
+    },
+    month: {
+      title: "本月进度",
+      current: date,
+      total: monthDays,
+      percent: percent(date, monthDays),
+      cells: makeProgressCells(monthDays, date)
+    },
+    year: {
+      title: "今年进度",
+      current: yearDayIndex,
+      total: yearDays,
+      percent: percent(yearDayIndex, yearDays),
+      cells: makeYearDayCells(now)
+    }
+  };
 }
 
 function decorate(moment) {
@@ -247,6 +348,77 @@ function renderMap() {
   `).join("") || '<div class="empty">还没有带地点的历史时刻。</div>';
 }
 
+function renderProgress() {
+  const progress = buildProgress(new Date());
+  const today = new Date();
+  const todayMoments = state.moments
+    .filter((moment) => isSameMonthDay(moment.date, today) && isBeforeYear(moment.date, today))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map(decorate);
+  const section = (item, gridClass, compact = false) => `
+    <section class="card progress-card compact-card">
+      <div class="progress-head">
+        <div>
+          <div class="progress-title">${item.title}</div>
+          <div class="meta">${item.current} / ${item.total} · ${item.percent}%</div>
+        </div>
+        <div class="progress-number">${item.percent}%</div>
+      </div>
+      <div class="progress-grid ${gridClass}">
+        ${item.cells.map((cell) => `<div class="progress-cell ${cell.status}" title="${cell.label}">${compact ? (cell.isMonthStart ? cell.monthLabel : "") : cell.label}</div>`).join("")}
+      </div>
+    </section>
+  `;
+
+  content.innerHTML = `
+    <section class="progress-hero">
+      <div>
+        <div class="hero-kicker">TIME INDEX</div>
+        <h2 class="hero-title">时间进度</h2>
+        <div class="hero-date">${progress.todayText}</div>
+      </div>
+      <div class="hero-percent">${progress.year.percent}%</div>
+    </section>
+    <section class="metric-strip">
+      <div class="metric"><div class="metric-value">${progress.week.percent}%</div><div class="metric-label">本周</div></div>
+      <div class="metric"><div class="metric-value">${progress.month.percent}%</div><div class="metric-label">本月</div></div>
+      <div class="metric"><div class="metric-value">${progress.year.percent}%</div><div class="metric-label">今年</div></div>
+    </section>
+    ${section(progress.week, "week-grid labeled-grid")}
+    ${section(progress.month, "month-grid day-grid")}
+    ${section(progress.year, "year-grid year-day-grid", true)}
+    <section class="legend">
+      <span class="done"><i></i>已过</span>
+      <span class="current"><i></i>当前</span>
+      <span class="future"><i></i>未到</span>
+    </section>
+    <section class="card today-card compact-card">
+      <div class="progress-head">
+        <div>
+          <div class="progress-title">历史上的今天</div>
+          <div class="meta">查看过去每一年今天发生过的已记录事件</div>
+        </div>
+      </div>
+      ${todayMoments.length ? `
+        <div class="today-list">
+          ${todayMoments.map((moment) => `
+            <div class="today-item" data-id="${moment.id}">
+              <div class="today-year">${moment.date.slice(0, 4)}</div>
+              <div class="today-body">
+                <div class="today-title">${moment.title}</div>
+                <div class="meta">${moment.displayDate} · ${moment.since}${moment.age ? ` · ${moment.age}` : ""}</div>
+                ${moment.location ? `<div class="today-location">${moment.location}</div>` : ""}
+                ${moment.description ? `<p class="today-summary">${moment.description}</p>` : ""}
+                <div class="stars">${moment.stars}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      ` : '<div class="empty" style="padding: 34px 0 12px;">过去的今天暂时没有记录。</div>'}
+    </section>
+  `;
+}
+
 function renderProfile() {
   content.innerHTML = `
     <section class="card profile-form">
@@ -307,9 +479,29 @@ function render() {
   }
   if (state.view === "timeline") renderTimeline();
   if (state.view === "overview") renderOverview();
+  if (state.view === "progress") renderProgress();
   if (state.view === "map") renderMap();
   if (state.view === "profile") renderProfile();
 }
+
+function setView(view) {
+  state.view = view;
+  state.selectedId = "";
+  if (location.hash.slice(1) !== view) {
+    location.hash = view;
+  }
+  render();
+}
+
+window.setView = setView;
+
+window.addEventListener("hashchange", () => {
+  const view = location.hash.slice(1);
+  if (!["timeline", "overview", "progress", "map", "profile"].includes(view)) return;
+  state.view = view;
+  state.selectedId = "";
+  render();
+});
 
 function openModal(moment = null) {
   document.querySelector("#modalTitle").textContent = moment ? "编辑时刻" : "新增时刻";
