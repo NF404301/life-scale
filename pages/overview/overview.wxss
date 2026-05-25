@@ -1,0 +1,47 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.stat {
+  padding: 24rpx 12rpx;
+  text-align: center;
+}
+
+.num {
+  color: #202124;
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.label {
+  margin-top: 8rpx;
+  color: #77716a;
+  font-size: 22rpx;
+}
+
+.section-title {
+  margin-bottom: 18rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72rpx;
+  border-bottom: 1rpx solid #eee6d9;
+  font-size: 28rpx;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.small-empty {
+  color: #77716a;
+  font-size: 26rpx;
+}
+

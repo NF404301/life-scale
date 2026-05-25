@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/timeline/timeline",
+    "pages/overview/overview",
+    "pages/map/map",
+    "pages/profile/profile",
+    "pages/detail/detail",
+    "pages/editor/editor",
+    "pages/yearly/yearly"
+  ],
+  "window": {
+    "navigationBarTitleText": "人生刻度",
+    "navigationBarBackgroundColor": "#202124",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f1e9",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#77716a",
+    "selectedColor": "#8a6f35",
+    "backgroundColor": "#f8f5ef",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/timeline/timeline",
+        "text": "时间轴"
+      },
+      {
+        "pagePath": "pages/overview/overview",
+        "text": "概览"
+      },
+      {
+        "pagePath": "pages/map/map",
+        "text": "地图"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
+

@@ -1,0 +1,25 @@
+.location-title {
+  margin-bottom: 18rpx;
+  color: #8a6f35;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.moment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 86rpx;
+  border-top: 1rpx solid #eee6d9;
+}
+
+.moment-title {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.chevron {
+  color: #8a6f35;
+  font-size: 42rpx;
+}
+

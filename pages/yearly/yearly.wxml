@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="page-title">年度回顾</view>
+  <view class="page-subtitle">按年份整理重要时刻，形成年度档案。</view>
+
+  <view class="year-search">
+    <input value="{{year}}" type="number" maxlength="4" bindinput="onYearInput" placeholder="输入年份" />
+    <button bindtap="refresh">查看</button>
+  </view>
+
+  <view wx:if="{{summary}}" class="stats-grid section">
+    <view class="archive-card stat">
+      <view class="num">{{summary.total}}</view>
+      <view class="label">全年记录</view>
+    </view>
+    <view class="archive-card stat">
+      <view class="num">{{summary.milestones}}</view>
+      <view class="label">关键节点</view>
+    </view>
+  </view>
+
+  <view wx:if="{{moments.length === 0}}" class="empty">这一年还没有记录。</view>
+
+  <view wx:for="{{moments}}" wx:key="_id" class="archive-card section moment" bindtap="goDetail" data-id="{{item._id}}">
+    <view class="moment-title">{{item.title}}</view>
+    <view class="meta">{{item.displayDate}} · {{item.starText}}</view>
+    <view wx:if="{{item.occurrenceText}}" class="meta">{{item.occurrenceText}}</view>
+    <view wx:if="{{item.description}}" class="summary">{{item.description}}</view>
+  </view>
+</view>

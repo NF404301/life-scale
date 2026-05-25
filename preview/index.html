@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>人生刻度 - 本地预览</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="phone">
+      <header class="app-bar">
+        <div>
+          <p class="eyebrow">个人生命档案</p>
+          <h1>人生刻度</h1>
+        </div>
+        <button class="icon-btn" id="addBtn" title="新增时刻">+</button>
+      </header>
+
+      <section class="notice" id="birthdayNotice">
+        <strong>完善出生日期</strong>
+        <span>填写后，每个事件会自动显示当时年龄；也可以先跳过。</span>
+      </section>
+
+      <nav class="tabs" aria-label="主导航">
+        <button class="active" data-view="timeline">时间轴</button>
+        <button data-view="overview">概览</button>
+        <button data-view="map">地图</button>
+        <button data-view="profile">我的</button>
+      </nav>
+
+      <section class="search-row" id="timelineSearch">
+        <input id="searchInput" placeholder="搜索标题" />
+        <button id="searchBtn">搜索</button>
+      </section>
+
+      <section class="content" id="content"></section>
+    </main>
+
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="modalTitle">新增时刻</h2>
+          <button class="text-btn" id="closeModal">关闭</button>
+        </div>
+        <form id="momentForm">
+          <input type="hidden" id="momentId" />
+          <label>
+            标题
+            <input id="title" required placeholder="例如：第一次来到北京" />
+          </label>
+          <label>
+            日期
+            <input id="date" required type="date" />
+          </label>
+          <label>
+            地点
+            <input id="location" placeholder="例如：北京" />
+          </label>
+          <label>
+            正文
+            <textarea id="description" rows="4" placeholder="记录这件事为什么重要"></textarea>
+          </label>
+          <label>
+            标签
+            <input id="tags" placeholder="成长、转折" />
+          </label>
+          <label>
+            事件序列
+            <input id="occurrenceName" placeholder="例如：获得奖学金、搬家、完成马拉松" />
+          </label>
+          <label>
+            重要程度
+            <select id="importance">
+              <option value="1">1 / 5</option>
+              <option value="2">2 / 5</option>
+              <option value="3" selected>3 / 5</option>
+              <option value="4">4 / 5</option>
+              <option value="5">5 / 5</option>
+            </select>
+          </label>
+          <label class="check-row">
+            <input id="isMilestone" type="checkbox" />
+            <span>关键节点</span>
+          </label>
+          <button class="primary" type="submit">保存</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<view class="page">
+  <view class="page-title">{{id ? '编辑时刻' : '新增时刻'}}</view>
+  <view class="page-subtitle">第一版只记录文字、日期、地点、标签和重要程度。</view>
+
+  <view class="archive-card section form">
+    <view class="form-item">
+      <view class="form-label">标题</view>
+      <input value="{{title}}" data-field="title" bindinput="onInput" placeholder="例如：第一次来到北京" />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">日期</view>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="picker-value">{{date || '选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">地点</view>
+      <input value="{{location}}" data-field="location" bindinput="onInput" placeholder="例如：北京" />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">正文</view>
+      <textarea value="{{description}}" data-field="description" bindinput="onInput" placeholder="记录这件事为什么重要" auto-height />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">标签</view>
+      <input value="{{tagsText}}" data-field="tagsText" bindinput="onInput" placeholder="用顿号或逗号分隔，如：成长、转折" />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">事件序列</view>
+      <input value="{{occurrenceName}}" data-field="occurrenceName" bindinput="onInput" placeholder="例如：获得奖学金、搬家、完成马拉松" />
+      <view class="hint">填写后系统会按日期自动统计这是第几次。</view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">重要程度</view>
+      <picker value="{{importanceIndex}}" range="{{importanceOptions}}" bindchange="onImportanceChange">
+        <view class="picker-value">{{importanceOptions[importanceIndex]}} / 5</view>
+      </picker>
+    </view>
+
+    <view class="switch-row">
+      <view>
+        <view class="form-label">关键节点</view>
+        <view class="hint">用于概览和年度回顾重点统计</view>
+      </view>
+      <switch checked="{{isMilestone}}" bindchange="onMilestoneChange" color="#8a6f35" />
+    </view>
+  </view>
+
+  <view class="section">
+    <button class="primary-button" loading="{{saving}}" bindtap="save">保存</button>
+  </view>
+</view>

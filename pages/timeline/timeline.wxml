@@ -1,0 +1,49 @@
+<view class="page timeline-page">
+  <view class="header">
+    <view>
+      <view class="page-title">人生刻度</view>
+      <view class="page-subtitle">按时间保存个人重要历史时刻</view>
+    </view>
+    <button class="add-button" bindtap="goCreate">＋</button>
+  </view>
+
+  <view wx:if="{{!profile || !profile.birthday}}" class="archive-card birthday-note" bindtap="goProfile">
+    <view class="note-title">完善出生日期</view>
+    <view class="note-text">填写后，每个事件会自动显示当时年龄；也可以先跳过。</view>
+  </view>
+
+  <view class="search-row">
+    <input value="{{keyword}}" placeholder="搜索标题" bindinput="onKeywordInput" confirm-type="search" bindconfirm="onSearch" />
+    <button bindtap="onSearch">搜索</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">正在整理档案...</view>
+
+  <view wx:elif="{{groups.length === 0}}" class="empty">
+    还没有历史时刻。点击右上角添加第一条记录。
+  </view>
+
+  <view wx:else class="section">
+    <view wx:for="{{groups}}" wx:key="year" class="year-group">
+      <view class="year-label">{{item.year}}</view>
+      <view class="line">
+        <view wx:for="{{item.moments}}" wx:for-item="moment" wx:key="_id" class="timeline-item" data-id="{{moment._id}}" bindtap="goDetail">
+          <view class="dot {{moment.isMilestone ? 'milestone-dot' : ''}}"></view>
+          <view class="archive-card moment-card">
+            <view class="moment-top">
+              <view class="moment-title">{{moment.title}}</view>
+              <view class="importance">{{moment.starText}}</view>
+            </view>
+            <view class="meta">{{moment.displayDate}} · {{moment.since}}{{moment.age ? ' · ' + moment.age : ''}}</view>
+            <view wx:if="{{moment.occurrenceText}}" class="occurrence">{{moment.occurrenceText}}</view>
+            <view wx:if="{{moment.location}}" class="location">{{moment.location}}</view>
+            <view wx:if="{{moment.description}}" class="summary">{{moment.description}}</view>
+            <view class="tags">
+              <text wx:for="{{moment.tags}}" wx:key="*this" class="tag">{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

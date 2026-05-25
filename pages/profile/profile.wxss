@@ -1,0 +1,58 @@
+.form {
+  padding: 0 28rpx;
+}
+
+.form-item {
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #eee6d9;
+}
+
+.form-item:last-child {
+  border-bottom: 0;
+}
+
+.form-label {
+  margin-bottom: 14rpx;
+  color: #5b5144;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+input,
+textarea,
+.picker-value {
+  width: 100%;
+  min-height: 64rpx;
+  color: #202124;
+  font-size: 30rpx;
+  line-height: 1.5;
+}
+
+textarea {
+  min-height: 150rpx;
+}
+
+.skip {
+  width: 180rpx;
+  height: 58rpx;
+  margin: 14rpx 0 0;
+  padding: 0;
+  border-radius: 6rpx;
+  background: #eee6d9;
+  color: #5b5144;
+  font-size: 24rpx;
+  line-height: 58rpx;
+}
+
+.privacy-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.privacy-text {
+  margin-top: 8rpx;
+  color: #6f6a63;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+

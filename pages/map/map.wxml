@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="page-title">人生地图</view>
+  <view class="page-subtitle">第一版以地点档案展示；后续可升级为经纬度地图。</view>
+
+  <view wx:if="{{locations.length === 0}}" class="empty">还没有带地点的历史时刻。</view>
+
+  <view wx:for="{{locations}}" wx:key="name" class="archive-card section">
+    <view class="location-title">{{item.name}}</view>
+    <view wx:for="{{item.moments}}" wx:for-item="moment" wx:key="_id" class="moment-row" bindtap="goDetail" data-id="{{moment._id}}">
+      <view>
+        <view class="moment-title">{{moment.title}}</view>
+        <view class="meta">{{moment.displayDate}}{{moment.occurrenceText ? ' · ' + moment.occurrenceText : ''}}</view>
+      </view>
+      <view class="chevron">›</view>
+    </view>
+  </view>
+</view>

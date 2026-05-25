@@ -1,0 +1,41 @@
+.field {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #eee6d9;
+}
+
+.field:last-child {
+  border-bottom: 0;
+}
+
+.label {
+  color: #77716a;
+  font-size: 26rpx;
+}
+
+.value {
+  flex: 1;
+  color: #202124;
+  font-size: 28rpx;
+  text-align: right;
+}
+
+.star {
+  color: #8a6f35;
+}
+
+.body {
+  color: #2f2d2a;
+  font-size: 30rpx;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+

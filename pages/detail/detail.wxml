@@ -1,0 +1,39 @@
+<view class="page">
+  <view wx:if="{{moment}}" class="detail">
+    <view class="page-title">{{moment.title}}</view>
+    <view class="page-subtitle">{{moment.displayDate}} · {{moment.since}}{{moment.age ? ' · ' + moment.age : ''}}</view>
+
+    <view class="archive-card section">
+      <view class="field">
+        <view class="label">重要程度</view>
+        <view class="value star">{{moment.starText}}</view>
+      </view>
+      <view wx:if="{{moment.location}}" class="field">
+        <view class="label">地点</view>
+        <view class="value">{{moment.location}}</view>
+      </view>
+      <view class="field">
+        <view class="label">关键节点</view>
+        <view class="value">{{moment.isMilestone ? '是' : '否'}}</view>
+      </view>
+      <view wx:if="{{moment.occurrenceText}}" class="field">
+        <view class="label">事件次数</view>
+        <view class="value">{{moment.occurrenceText}}</view>
+      </view>
+      <view wx:if="{{moment.tags.length}}" class="tags">
+        <text wx:for="{{moment.tags}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="archive-card section">
+      <view class="body">{{moment.description || '暂无正文记录。'}}</view>
+    </view>
+
+    <view class="actions section">
+      <button class="primary-button" bindtap="goEdit">编辑</button>
+      <button class="danger-button" bindtap="confirmDelete">删除</button>
+    </view>
+  </view>
+
+  <view wx:else class="empty">正在打开档案...</view>
+</view>

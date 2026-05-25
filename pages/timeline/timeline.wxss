@@ -1,0 +1,156 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24rpx;
+}
+
+.add-button {
+  width: 76rpx;
+  height: 76rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 8rpx;
+  background: #202124;
+  color: #fffdf8;
+  font-size: 42rpx;
+  line-height: 72rpx;
+}
+
+.birthday-note {
+  margin-top: 28rpx;
+  border-left: 8rpx solid #8a6f35;
+}
+
+.note-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.note-text {
+  margin-top: 8rpx;
+  color: #6f6a63;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 28rpx;
+}
+
+.search-row input {
+  flex: 1;
+  height: 76rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #dfd6c8;
+  border-radius: 8rpx;
+  background: #fffdf8;
+  font-size: 28rpx;
+}
+
+.search-row button {
+  width: 132rpx;
+  height: 76rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 8rpx;
+  background: #eee6d9;
+  color: #202124;
+  font-size: 26rpx;
+  line-height: 76rpx;
+}
+
+.year-group {
+  margin-bottom: 42rpx;
+}
+
+.year-label {
+  color: #8a6f35;
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+.line {
+  border-left: 2rpx solid #c9bda8;
+  margin-left: 18rpx;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 28rpx 32rpx;
+}
+
+.dot {
+  position: absolute;
+  left: -12rpx;
+  top: 30rpx;
+  width: 22rpx;
+  height: 22rpx;
+  border: 4rpx solid #f5f1e9;
+  border-radius: 50%;
+  background: #77716a;
+}
+
+.milestone-dot {
+  background: #8a6f35;
+}
+
+.moment-card {
+  padding: 24rpx;
+}
+
+.moment-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.moment-title {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.importance {
+  color: #8a6f35;
+  font-size: 22rpx;
+  white-space: nowrap;
+}
+
+.location {
+  margin-top: 12rpx;
+  color: #4d4943;
+  font-size: 26rpx;
+}
+
+.occurrence {
+  display: inline-flex;
+  margin-top: 14rpx;
+  padding: 8rpx 12rpx;
+  border-left: 4rpx solid #8a6f35;
+  background: #f3ecdf;
+  color: #5b5144;
+  font-size: 24rpx;
+}
+
+.summary {
+  display: -webkit-box;
+  margin-top: 12rpx;
+  overflow: hidden;
+  color: #4d4943;
+  font-size: 26rpx;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tags {
+  margin-top: 8rpx;
+}

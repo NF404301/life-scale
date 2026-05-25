@@ -1,0 +1,10 @@
+{
+  "desc": "人生刻度默认不被索引",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}
+

@@ -1,0 +1,66 @@
+.year-search {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 28rpx;
+}
+
+.year-search input {
+  flex: 1;
+  height: 76rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #dfd6c8;
+  border-radius: 8rpx;
+  background: #fffdf8;
+  font-size: 28rpx;
+}
+
+.year-search button {
+  width: 132rpx;
+  height: 76rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 8rpx;
+  background: #202124;
+  color: #fffdf8;
+  font-size: 26rpx;
+  line-height: 76rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.stat {
+  text-align: center;
+}
+
+.num {
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.label {
+  margin-top: 8rpx;
+  color: #77716a;
+  font-size: 24rpx;
+}
+
+.moment-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.summary {
+  display: -webkit-box;
+  margin-top: 12rpx;
+  overflow: hidden;
+  color: #4d4943;
+  font-size: 26rpx;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
