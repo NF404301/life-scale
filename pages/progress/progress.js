@@ -1,4 +1,5 @@
 const { buildProgress } = require("../../utils/progress");
+const { buildLifeScale } = require("../../utils/life-scale");
 const {
   calculateAge,
   formatDate,
@@ -11,6 +12,7 @@ const { getProfile, listMoments } = require("../../services/db");
 Page({
   data: {
     progress: null,
+    lifeScale: null,
     todayMoments: [],
     loadingToday: true
   },
@@ -28,6 +30,7 @@ Page({
 
     try {
       const [profile, moments] = await Promise.all([getProfile(), listMoments()]);
+      const lifeScale = buildLifeScale(profile, moments, today);
       const todayMoments = moments
         .filter((moment) => isSameMonthDay(moment.date, today) && isBeforeYear(moment.date, today))
         .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
@@ -40,6 +43,7 @@ Page({
         }));
 
       this.setData({
+        lifeScale,
         todayMoments,
         loadingToday: false
       });
@@ -53,6 +57,12 @@ Page({
   goDetail(event) {
     wx.navigateTo({
       url: `/pages/detail/detail?id=${event.currentTarget.dataset.id}`
+    });
+  },
+
+  goProfile() {
+    wx.switchTab({
+      url: "/pages/profile/profile"
     });
   }
 });

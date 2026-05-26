@@ -1,11 +1,14 @@
-const { getProfile, saveProfile } = require("../../services/db");
+const { buildExport, EXPORT_TYPES } = require("../../utils/backup");
+const { getProfile, listMoments, saveProfile } = require("../../services/db");
 
 Page({
   data: {
     nickName: "",
     birthday: "",
     signature: "",
-    saving: false
+    saving: false,
+    exporting: false,
+    exportTypes: EXPORT_TYPES
   },
 
   onShow() {
@@ -50,6 +53,37 @@ Page({
   skipBirthday() {
     this.setData({ birthday: "" });
     wx.showToast({ title: "已跳过生日", icon: "none" });
+  },
+
+  async exportBackup(event) {
+    const type = event.currentTarget.dataset.type || "json";
+    this.setData({ exporting: true });
+    try {
+      const [profile, moments] = await Promise.all([getProfile(), listMoments()]);
+      const exportDate = new Date();
+      const exported = buildExport(type, profile, moments, exportDate);
+      const filePath = `${wx.env.USER_DATA_PATH}/${exported.fileName}`;
+
+      wx.getFileSystemManager().writeFileSync(filePath, exported.content, exported.encoding);
+
+      if (wx.shareFileMessage) {
+        await wx.shareFileMessage({
+          filePath,
+          fileName: exported.fileName
+        });
+      } else {
+        await wx.setClipboardData({ data: exported.content });
+        wx.showModal({
+          title: "已复制备份",
+          content: "当前微信版本不支持直接分享文件，导出内容已复制到剪贴板。",
+          showCancel: false
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      wx.showToast({ title: "导出失败", icon: "none" });
+    } finally {
+      this.setData({ exporting: false });
+    }
   }
 });
-

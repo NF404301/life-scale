@@ -27,8 +27,25 @@
     <view class="privacy-text">当前版本不提供公开分享。数据库建议设置为仅创建者可读写。</view>
   </view>
 
+  <view class="archive-card section backup">
+    <view class="privacy-title">数据备份</view>
+    <view class="privacy-text">按不同用途导出档案。所有导出文件都不包含微信 openid。</view>
+    <view class="export-list">
+      <button
+        wx:for="{{exportTypes}}"
+        wx:key="id"
+        class="export-option"
+        loading="{{exporting}}"
+        data-type="{{item.id}}"
+        bindtap="exportBackup"
+      >
+        <view class="export-title">{{item.label}}</view>
+        <view class="export-desc">{{item.description}}</view>
+      </button>
+    </view>
+  </view>
+
   <view class="section">
     <button class="primary-button" loading="{{saving}}" bindtap="save">保存档案</button>
   </view>
 </view>
-

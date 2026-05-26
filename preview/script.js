@@ -73,10 +73,161 @@ const state = {
 const content = document.querySelector("#content");
 const modal = document.querySelector("#modal");
 const form = document.querySelector("#momentForm");
+const exportTypes = [
+  {
+    id: "json",
+    label: "完整 JSON 备份",
+    description: "用于迁移或后续导入恢复，包含档案和全部历史时刻。"
+  },
+  {
+    id: "csv",
+    label: "历史时刻 CSV",
+    description: "适合用 Excel、Numbers 或表格工具查看。"
+  },
+  {
+    id: "markdown",
+    label: "Markdown 档案",
+    description: "适合阅读、打印或放入笔记软件长期保存。"
+  },
+  {
+    id: "yearlyMarkdown",
+    label: "年度 Markdown",
+    description: "按年份分组导出，适合做年度回顾。"
+  }
+];
 
 function saveLocal() {
   localStorage.setItem("lifescale-v2-profile", JSON.stringify(state.profile));
   localStorage.setItem("lifescale-v2-moments", JSON.stringify(state.moments));
+}
+
+function makeExportFileName(type, date = new Date()) {
+  const pad = (value) => String(value).padStart(2, "0");
+  const stamp = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+  const extMap = {
+    json: "json",
+    csv: "csv",
+    markdown: "md",
+    yearlyMarkdown: "md"
+  };
+  const nameMap = {
+    json: "backup",
+    csv: "moments",
+    markdown: "archive",
+    yearlyMarkdown: "yearly"
+  };
+  return `lifescale-${nameMap[type] || "export"}-${stamp}.${extMap[type] || "txt"}`;
+}
+
+function buildBackup(date = new Date()) {
+  return {
+    app: "人生刻度",
+    version: 1,
+    exportedAt: date.toISOString(),
+    profile: state.profile,
+    moments: state.moments,
+    counts: {
+      moments: state.moments.length
+    }
+  };
+}
+
+function escapeCsv(value) {
+  const text = value === undefined || value === null ? "" : String(value);
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function serializeCsv(moments) {
+  const header = ["标题", "日期", "地点", "正文", "标签", "事件序列", "重要程度", "关键节点"];
+  const rows = moments.map((moment) => [
+    moment.title,
+    moment.date,
+    moment.location,
+    moment.description,
+    (moment.tags || []).join("、"),
+    moment.occurrenceName,
+    moment.importance,
+    moment.isMilestone ? "是" : "否"
+  ]);
+  return [header, ...rows].map((row) => row.map(escapeCsv).join(",")).join("\n");
+}
+
+function serializeMomentMarkdown(moment) {
+  const tags = (moment.tags || []).length ? `\n- 标签：${moment.tags.join("、")}` : "";
+  const occurrence = moment.occurrenceName ? `\n- 事件序列：${moment.occurrenceName}` : "";
+  const location = moment.location ? `\n- 地点：${moment.location}` : "";
+  const description = moment.description ? `\n\n${moment.description}` : "\n\n暂无正文记录。";
+  return `### ${moment.date || "未设置日期"}｜${moment.title || "未命名时刻"}\n- 重要程度：${moment.importance || 0} / 5\n- 关键节点：${moment.isMilestone ? "是" : "否"}${location}${tags}${occurrence}${description}`;
+}
+
+function sortedMoments() {
+  return state.moments.slice().sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function serializeMarkdown(date = new Date()) {
+  const title = state.profile.nickName ? `${state.profile.nickName}的人生刻度` : "人生刻度档案";
+  const signature = state.profile.signature ? `\n\n> ${state.profile.signature}` : "";
+  const birthday = state.profile.birthday ? `\n- 出生日期：${state.profile.birthday}` : "";
+  const body = sortedMoments().map(serializeMomentMarkdown).join("\n\n---\n\n");
+  return `# ${title}${signature}\n\n- 导出时间：${date.toISOString()}\n- 历史时刻：${state.moments.length} 件${birthday}\n\n## 时间轴\n\n${body || "暂无历史时刻。"}`;
+}
+
+function serializeYearlyMarkdown(date = new Date()) {
+  const title = state.profile.nickName ? `${state.profile.nickName}的年度回顾` : "人生刻度年度回顾";
+  const groups = sortedMoments().reduce((bucket, moment) => {
+    const year = String(moment.date || "未知年份").slice(0, 4);
+    bucket[year] = bucket[year] || [];
+    bucket[year].push(moment);
+    return bucket;
+  }, {});
+  const body = Object.keys(groups).sort((a, b) => b.localeCompare(a)).map((year) => {
+    const rows = groups[year].map((moment) => `- ${moment.date || "未设置日期"}｜${moment.title || "未命名时刻"}${moment.isMilestone ? "（关键节点）" : ""}`).join("\n");
+    return `## ${year}\n\n${rows}`;
+  }).join("\n\n");
+  return `# ${title}\n\n- 导出时间：${date.toISOString()}\n- 历史时刻：${state.moments.length} 件\n\n${body || "暂无历史时刻。"}`;
+}
+
+function buildExport(type, date = new Date()) {
+  if (type === "csv") {
+    return {
+      fileName: makeExportFileName(type, date),
+      content: `\ufeff${serializeCsv(sortedMoments())}`,
+      mime: "text/csv;charset=utf-8"
+    };
+  }
+  if (type === "markdown") {
+    return {
+      fileName: makeExportFileName(type, date),
+      content: serializeMarkdown(date),
+      mime: "text/markdown;charset=utf-8"
+    };
+  }
+  if (type === "yearlyMarkdown") {
+    return {
+      fileName: makeExportFileName(type, date),
+      content: serializeYearlyMarkdown(date),
+      mime: "text/markdown;charset=utf-8"
+    };
+  }
+  return {
+    fileName: makeExportFileName("json", date),
+    content: JSON.stringify(buildBackup(date), null, 2),
+    mime: "application/json;charset=utf-8"
+  };
+}
+
+function exportBackup(type = "json") {
+  const date = new Date();
+  const exported = buildExport(type, date);
+  const blob = new Blob([exported.content], { type: exported.mime });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = exported.fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
 }
 
 function formatDate(value) {
@@ -200,6 +351,77 @@ function buildProgress(now = new Date()) {
       percent: percent(yearDayIndex, yearDays),
       cells: makeYearDayCells(now)
     }
+  };
+}
+
+function getWholeYears(start, end) {
+  let years = end.getFullYear() - start.getFullYear();
+  const passed =
+    end.getMonth() > start.getMonth() ||
+    (end.getMonth() === start.getMonth() && end.getDate() >= start.getDate());
+  if (!passed) years -= 1;
+  return Math.max(0, years);
+}
+
+function getWholeMonths(start, end) {
+  let months = (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth();
+  if (end.getDate() < start.getDate()) months -= 1;
+  return Math.max(0, months);
+}
+
+function makeLifeMonthCells(birthday, now) {
+  const total = (now.getFullYear() - birthday.getFullYear()) * 12 + now.getMonth() - birthday.getMonth() + 1;
+  return Array.from({ length: Math.max(1, total) }).map((_, index) => {
+    const date = new Date(birthday.getFullYear(), birthday.getMonth() + index, 1);
+    const isYearStart = index === 0 || date.getMonth() === 0;
+    return {
+      value: index + 1,
+      status: index === total - 1 ? "current" : "done",
+      isYearStart,
+      yearLabel: isYearStart ? String(date.getFullYear()) : ""
+    };
+  });
+}
+
+function buildLifeScale(now = new Date()) {
+  const birthday = state.profile.birthday ? new Date(`${state.profile.birthday}T00:00:00`) : null;
+  if (!birthday || Number.isNaN(birthday.getTime()) || birthday > now) {
+    return { hasBirthday: false };
+  }
+
+  const livedDays = Math.floor((now - birthday) / 86400000) + 1;
+  const livedWeeks = Math.floor(livedDays / 7);
+  const livedMonths = getWholeMonths(birthday, now);
+  const livedYears = getWholeYears(birthday, now);
+  const totalSpan = Math.max(1, now - birthday);
+
+  const nodes = state.moments
+    .filter((moment) => moment.isMilestone || Number(moment.importance || 0) >= 5)
+    .map((moment) => {
+      const date = new Date(`${moment.date}T00:00:00`);
+      if (Number.isNaN(date.getTime()) || date < birthday || date > now) return null;
+      const position = Math.max(0, Math.min(100, Math.round(((date - birthday) / totalSpan) * 1000) / 10));
+      return {
+        id: moment.id,
+        title: moment.title,
+        displayDate: formatDate(moment.date),
+        position,
+        leftStyle: `left: ${position}%;`
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.position - b.position);
+
+  return {
+    hasBirthday: true,
+    birthdayText: formatDate(state.profile.birthday),
+    ageText: `${livedYears}岁${livedMonths % 12}个月`,
+    livedDays,
+    livedWeeks,
+    livedMonths,
+    livedYears,
+    monthCells: makeLifeMonthCells(birthday, now),
+    nodes
   };
 }
 
@@ -350,6 +572,7 @@ function renderMap() {
 
 function renderProgress() {
   const progress = buildProgress(new Date());
+  const lifeScale = buildLifeScale(new Date());
   const today = new Date();
   const todayMoments = state.moments
     .filter((moment) => isSameMonthDay(moment.date, today) && isBeforeYear(moment.date, today))
@@ -384,6 +607,49 @@ function renderProgress() {
       <div class="metric"><div class="metric-value">${progress.month.percent}%</div><div class="metric-label">本月</div></div>
       <div class="metric"><div class="metric-value">${progress.year.percent}%</div><div class="metric-label">今年</div></div>
     </section>
+    ${lifeScale.hasBirthday ? `
+      <section class="card life-card compact-card">
+        <div class="progress-head">
+          <div>
+            <div class="progress-title">人生刻度</div>
+            <div class="meta">从 ${lifeScale.birthdayText} 到今天</div>
+          </div>
+          <div class="progress-number">${lifeScale.ageText}</div>
+        </div>
+        <div class="life-stats">
+          <div><div class="life-value">${lifeScale.livedYears}</div><div class="metric-label">年</div></div>
+          <div><div class="life-value">${lifeScale.livedMonths}</div><div class="metric-label">月</div></div>
+          <div><div class="life-value">${lifeScale.livedWeeks}</div><div class="metric-label">周</div></div>
+          <div><div class="life-value">${lifeScale.livedDays}</div><div class="metric-label">天</div></div>
+        </div>
+        <div class="life-line">
+          <div class="life-line-fill"></div>
+          ${lifeScale.nodes.map((node) => `<button class="life-marker" style="${node.leftStyle}" data-id="${node.id}" title="${node.title}"></button>`).join("")}
+        </div>
+        <div class="life-month-grid">
+          ${lifeScale.monthCells.map((cell) => `<div class="life-month ${cell.status}">${cell.isYearStart ? cell.yearLabel : ""}</div>`).join("")}
+        </div>
+        ${lifeScale.nodes.length ? `
+          <div class="node-list">
+            ${lifeScale.nodes.map((node) => `
+              <div class="node-row" data-id="${node.id}">
+                <div>
+                  <div class="node-title">${node.title}</div>
+                  <div class="meta">${node.displayDate} · 生命刻度 ${node.position}%</div>
+                </div>
+                <div class="node-dot"></div>
+              </div>
+            `).join("")}
+          </div>
+        ` : '<div class="empty" style="padding: 24px 0 4px;">还没有关键节点落在生命刻度上。</div>'}
+      </section>
+    ` : `
+      <section class="card life-card compact-card">
+        <div class="progress-title">人生刻度</div>
+        <p class="summary">填写出生日期后，可以查看已度过的年、月、周、天，以及关键节点在生命刻度上的位置。</p>
+        <button class="secondary profile-action" id="goProfileFromLife">去填写生日</button>
+      </section>
+    `}
     ${section(progress.week, "week-grid labeled-grid")}
     ${section(progress.month, "month-grid day-grid")}
     ${section(progress.year, "year-grid year-day-grid", true)}
@@ -431,6 +697,18 @@ function renderProfile() {
     <section class="card" style="margin-top: 18px;">
       <h2 class="section-title">隐私状态</h2>
       <p class="summary">当前版本不提供公开分享。微信云数据库建议设置为仅创建者可读写。</p>
+    </section>
+    <section class="card" style="margin-top: 18px;">
+      <h2 class="section-title">数据备份</h2>
+      <p class="summary">按不同用途导出档案。所有导出文件都不包含微信 openid。</p>
+      <div class="export-list">
+        ${exportTypes.map((type) => `
+          <button class="export-option" data-export-type="${type.id}">
+            <span class="export-title">${type.label}</span>
+            <span class="export-desc">${type.description}</span>
+          </button>
+        `).join("")}
+      </div>
     </section>
   `;
 }
@@ -553,6 +831,13 @@ content.addEventListener("click", (event) => {
       state.profile.birthday = "";
       saveLocal();
       render();
+    }
+    if (event.target.id === "goProfileFromLife") {
+      setView("profile");
+    }
+    const exportButton = event.target.closest("[data-export-type]");
+    if (exportButton) {
+      exportBackup(exportButton.dataset.exportType);
     }
     if (event.target.id === "editMoment") {
       openModal(state.moments.find((item) => item.id === state.selectedId));

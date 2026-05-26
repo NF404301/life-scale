@@ -56,3 +56,32 @@ textarea {
   line-height: 1.6;
 }
 
+.export-list {
+  display: grid;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+
+.export-option {
+  width: 100%;
+  margin: 0;
+  padding: 20rpx 22rpx;
+  border: 1rpx solid #dfd6c8;
+  border-radius: 8rpx;
+  background: #f8f5ef;
+  color: #202124;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.export-title {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.export-desc {
+  margin-top: 6rpx;
+  color: #77716a;
+  font-size: 23rpx;
+  line-height: 1.45;
+}

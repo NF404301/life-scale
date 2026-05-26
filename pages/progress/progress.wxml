@@ -24,6 +24,70 @@
       </view>
     </view>
 
+    <view wx:if="{{lifeScale && lifeScale.hasBirthday}}" class="archive-card life-card compact-card">
+      <view class="card-head">
+        <view>
+          <view class="progress-title">人生刻度</view>
+          <view class="meta">从 {{lifeScale.birthdayText}} 到今天</view>
+        </view>
+        <view class="progress-number">{{lifeScale.ageText}}</view>
+      </view>
+
+      <view class="life-stats">
+        <view>
+          <view class="life-value">{{lifeScale.livedYears}}</view>
+          <view class="metric-label">年</view>
+        </view>
+        <view>
+          <view class="life-value">{{lifeScale.livedMonths}}</view>
+          <view class="metric-label">月</view>
+        </view>
+        <view>
+          <view class="life-value">{{lifeScale.livedWeeks}}</view>
+          <view class="metric-label">周</view>
+        </view>
+        <view>
+          <view class="life-value">{{lifeScale.livedDays}}</view>
+          <view class="metric-label">天</view>
+        </view>
+      </view>
+
+      <view class="life-line">
+        <view class="life-line-fill"></view>
+        <view
+          wx:for="{{lifeScale.nodes}}"
+          wx:key="id"
+          class="life-marker"
+          style="{{item.leftStyle}}"
+          data-id="{{item.id}}"
+          bindtap="goDetail"
+        ></view>
+      </view>
+
+      <view class="life-month-grid">
+        <view wx:for="{{lifeScale.monthCells}}" wx:key="value" class="life-month {{item.status}}">
+          <text wx:if="{{item.isYearStart}}">{{item.yearLabel}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{lifeScale.nodes.length}}" class="node-list">
+        <view wx:for="{{lifeScale.nodes}}" wx:key="id" class="node-row" data-id="{{item.id}}" bindtap="goDetail">
+          <view>
+            <view class="node-title">{{item.title}}</view>
+            <view class="meta">{{item.displayDate}} · 生命刻度 {{item.position}}%</view>
+          </view>
+          <view class="node-dot"></view>
+        </view>
+      </view>
+      <view wx:else class="today-empty">还没有关键节点落在生命刻度上。</view>
+    </view>
+
+    <view wx:elif="{{lifeScale}}" class="archive-card life-card compact-card">
+      <view class="progress-title">人生刻度</view>
+      <view class="privacy-text">填写出生日期后，可以查看已度过的年、月、周、天，以及关键节点在生命刻度上的位置。</view>
+      <button class="secondary-button life-profile-button" bindtap="goProfile">去填写生日</button>
+    </view>
+
     <view class="archive-card progress-card compact-card">
       <view class="card-head">
         <view>
