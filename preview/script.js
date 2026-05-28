@@ -469,7 +469,7 @@ function momentCard(moment) {
           <div class="stars">${moment.stars}</div>
         </div>
         <div class="meta">${moment.displayDate} · ${moment.since}${age}</div>
-        ${moment.occurrenceText ? `<div class="summary" style="display:inline-block;padding:4px 8px;border-left:3px solid var(--gold);background:#f3ecdf;">${moment.occurrenceText}</div>` : ""}
+        ${moment.occurrenceText ? `<div class="summary occurrence-pill">${moment.occurrenceText}</div>` : ""}
         ${moment.location ? `<div class="meta">${moment.location}</div>` : ""}
         ${moment.description ? `<p class="summary">${moment.description}</p>` : ""}
         ${tags ? `<div class="tags">${tags}</div>` : ""}

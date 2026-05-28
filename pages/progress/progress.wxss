@@ -9,13 +9,13 @@
   gap: 28rpx;
   padding: 34rpx 30rpx;
   border-radius: 8rpx;
-  background: #202124;
-  color: #fffdf8;
-  box-shadow: 0 16rpx 34rpx rgba(32, 33, 36, 0.16);
+  background: #007aff;
+  color: #ffffff;
+  box-shadow: 0 16rpx 38rpx rgba(0, 122, 255, 0.22);
 }
 
 .hero-kicker {
-  color: #c9bda8;
+  color: rgba(255, 255, 255, 0.72);
   font-size: 20rpx;
   letter-spacing: 0;
 }
@@ -29,12 +29,12 @@
 
 .hero-date {
   margin-top: 10rpx;
-  color: #d9d1c4;
+  color: rgba(255, 255, 255, 0.82);
   font-size: 26rpx;
 }
 
 .hero-percent {
-  color: #d4b56a;
+  color: #ffffff;
   font-size: 52rpx;
   font-weight: 700;
   line-height: 1;
@@ -49,21 +49,21 @@
 
 .metric {
   padding: 22rpx 12rpx;
-  border: 1rpx solid #dfd6c8;
+  border: 1rpx solid #d1d1d6;
   border-radius: 8rpx;
-  background: #fffdf8;
+  background: rgba(255, 255, 255, 0.92);
   text-align: center;
 }
 
 .metric-value {
-  color: #202124;
+  color: #1c1c1e;
   font-size: 34rpx;
   font-weight: 700;
 }
 
 .metric-label {
   margin-top: 6rpx;
-  color: #77716a;
+  color: #8e8e93;
   font-size: 22rpx;
 }
 
@@ -80,14 +80,14 @@
 
 .life-stats > view {
   padding: 18rpx 8rpx;
-  border: 1rpx solid #eee6d9;
+  border: 1rpx solid #e5e5ea;
   border-radius: 8rpx;
-  background: #f8f5ef;
+  background: #f9f9fb;
   text-align: center;
 }
 
 .life-value {
-  color: #202124;
+  color: #1c1c1e;
   font-size: 34rpx;
   font-weight: 700;
   line-height: 1.1;
@@ -98,14 +98,14 @@
   height: 22rpx;
   margin: 8rpx 4rpx 24rpx;
   border-radius: 999rpx;
-  background: #eee6d9;
+  background: #e5e5ea;
 }
 
 .life-line-fill {
   width: 100%;
   height: 100%;
   border-radius: 999rpx;
-  background: linear-gradient(90deg, #8a6f35, #202124);
+  background: linear-gradient(90deg, #5ac8fa, #007aff, #5856d6);
 }
 
 .life-marker {
@@ -114,10 +114,10 @@
   width: 28rpx;
   height: 28rpx;
   margin-left: -14rpx;
-  border: 4rpx solid #fffdf8;
+  border: 4rpx solid #ffffff;
   border-radius: 50%;
-  background: #202124;
-  box-shadow: 0 4rpx 12rpx rgba(32, 33, 36, 0.2);
+  background: #007aff;
+  box-shadow: 0 4rpx 12rpx rgba(0, 122, 255, 0.22);
 }
 
 .life-month-grid {
@@ -129,14 +129,14 @@
 .life-month {
   min-height: 16rpx;
   border-radius: 3rpx;
-  background: #8a6f35;
-  color: #fffdf8;
+  background: #5ac8fa;
+  color: #ffffff;
   font-size: 0;
   overflow: hidden;
 }
 
 .life-month.current {
-  background: #202124;
+  background: #007aff;
 }
 
 .life-month text {
@@ -147,7 +147,7 @@
 
 .node-list {
   margin-top: 22rpx;
-  border-top: 1rpx solid #eee6d9;
+  border-top: 1rpx solid #e5e5ea;
 }
 
 .node-row {
@@ -156,7 +156,7 @@
   justify-content: space-between;
   gap: 18rpx;
   padding: 18rpx 0;
-  border-bottom: 1rpx solid #eee6d9;
+  border-bottom: 1rpx solid #e5e5ea;
 }
 
 .node-row:last-child {
@@ -173,7 +173,7 @@
   width: 18rpx;
   height: 18rpx;
   border-radius: 50%;
-  background: #8a6f35;
+  background: #007aff;
 }
 
 .life-profile-button {
@@ -182,7 +182,7 @@
 
 .privacy-text {
   margin-top: 10rpx;
-  color: #6f6a63;
+  color: #8e8e93;
   font-size: 26rpx;
   line-height: 1.6;
 }
@@ -210,7 +210,7 @@
 }
 
 .progress-number {
-  color: #8a6f35;
+  color: #007aff;
   font-size: 34rpx;
   font-weight: 700;
 }
@@ -235,9 +235,9 @@
   align-items: center;
   justify-content: center;
   min-height: 42rpx;
-  border: 1rpx solid #d7cdbc;
+  border: 1rpx solid #d1d1d6;
   border-radius: 4rpx;
-  color: #6f6a63;
+  color: #8e8e93;
   font-size: 20rpx;
   line-height: 1;
 }
@@ -265,19 +265,19 @@
 }
 
 .progress-cell.done {
-  border-color: #8a6f35;
-  background: #8a6f35;
-  color: #fffdf8;
+  border-color: #5ac8fa;
+  background: #5ac8fa;
+  color: #ffffff;
 }
 
 .progress-cell.current {
-  border-color: #202124;
-  background: #202124;
-  color: #fffdf8;
+  border-color: #007aff;
+  background: #007aff;
+  color: #ffffff;
 }
 
 .progress-cell.future {
-  background: #eee6d9;
+  background: #f2f2f7;
 }
 
 .legend {
@@ -285,7 +285,7 @@
   align-items: center;
   gap: 24rpx;
   margin-top: 20rpx;
-  color: #77716a;
+  color: #8e8e93;
   font-size: 24rpx;
 }
 
@@ -302,16 +302,16 @@
 }
 
 .legend-box.done {
-  background: #8a6f35;
+  background: #5ac8fa;
 }
 
 .legend-box.current {
-  background: #202124;
+  background: #007aff;
 }
 
 .legend-box.future {
-  background: #eee6d9;
-  border: 1rpx solid #d7cdbc;
+  background: #f2f2f7;
+  border: 1rpx solid #d1d1d6;
 }
 
 .today-card {
@@ -320,20 +320,20 @@
 
 .today-empty {
   padding: 42rpx 0 16rpx;
-  color: #77716a;
+  color: #8e8e93;
   font-size: 26rpx;
   text-align: center;
 }
 
 .today-list {
-  border-top: 1rpx solid #eee6d9;
+  border-top: 1rpx solid #e5e5ea;
 }
 
 .today-item {
   display: flex;
   gap: 22rpx;
   padding: 24rpx 0;
-  border-bottom: 1rpx solid #eee6d9;
+  border-bottom: 1rpx solid #e5e5ea;
 }
 
 .today-item:last-child {
@@ -342,7 +342,7 @@
 
 .today-year {
   width: 92rpx;
-  color: #8a6f35;
+  color: #007aff;
   font-size: 32rpx;
   font-weight: 700;
 }
@@ -360,7 +360,7 @@
 
 .today-location {
   margin-top: 8rpx;
-  color: #4d4943;
+  color: #3a3a3c;
   font-size: 25rpx;
 }
 
@@ -368,7 +368,7 @@
   display: -webkit-box;
   margin-top: 8rpx;
   overflow: hidden;
-  color: #4d4943;
+  color: #3a3a3c;
   font-size: 25rpx;
   line-height: 1.55;
   text-overflow: ellipsis;
@@ -378,6 +378,6 @@
 
 .today-stars {
   margin-top: 8rpx;
-  color: #8a6f35;
+  color: #007aff;
   font-size: 22rpx;
 }

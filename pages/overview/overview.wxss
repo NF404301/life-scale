@@ -10,19 +10,20 @@
 }
 
 .num {
-  color: #202124;
+  color: #1c1c1e;
   font-size: 42rpx;
   font-weight: 700;
 }
 
 .label {
   margin-top: 8rpx;
-  color: #77716a;
+  color: #8e8e93;
   font-size: 22rpx;
 }
 
 .section-title {
   margin-bottom: 18rpx;
+  color: #1c1c1e;
   font-size: 30rpx;
   font-weight: 700;
 }
@@ -32,7 +33,7 @@
   align-items: center;
   justify-content: space-between;
   min-height: 72rpx;
-  border-bottom: 1rpx solid #eee6d9;
+  border-bottom: 1rpx solid #e5e5ea;
   font-size: 28rpx;
 }
 
@@ -41,7 +42,6 @@
 }
 
 .small-empty {
-  color: #77716a;
+  color: #8e8e93;
   font-size: 26rpx;
 }
-

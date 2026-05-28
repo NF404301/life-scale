@@ -1,15 +1,15 @@
 .form {
-  padding: 0 28rpx;
+  padding: 4rpx 28rpx 6rpx;
 }
 
 .form-item {
   padding: 26rpx 0;
-  border-bottom: 1rpx solid #eee6d9;
+  border-bottom: 1rpx solid #e5e5ea;
 }
 
 .form-label {
   margin-bottom: 14rpx;
-  color: #5b5144;
+  color: #3a3a3c;
   font-size: 26rpx;
   font-weight: 700;
 }
@@ -19,7 +19,7 @@ textarea,
 .picker-value {
   width: 100%;
   min-height: 64rpx;
-  color: #202124;
+  color: #1c1c1e;
   font-size: 30rpx;
   line-height: 1.5;
 }
@@ -37,7 +37,6 @@ textarea {
 }
 
 .hint {
-  color: #77716a;
+  color: #8e8e93;
   font-size: 24rpx;
 }
-

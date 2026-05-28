@@ -3,7 +3,7 @@
   justify-content: space-between;
   gap: 24rpx;
   padding: 18rpx 0;
-  border-bottom: 1rpx solid #eee6d9;
+  border-bottom: 1rpx solid #e5e5ea;
 }
 
 .field:last-child {
@@ -11,23 +11,23 @@
 }
 
 .label {
-  color: #77716a;
+  color: #8e8e93;
   font-size: 26rpx;
 }
 
 .value {
   flex: 1;
-  color: #202124;
+  color: #1c1c1e;
   font-size: 28rpx;
   text-align: right;
 }
 
 .star {
-  color: #8a6f35;
+  color: #007aff;
 }
 
 .body {
-  color: #2f2d2a;
+  color: #3a3a3c;
   font-size: 30rpx;
   line-height: 1.75;
   white-space: pre-wrap;
@@ -38,4 +38,3 @@
   flex-direction: column;
   gap: 18rpx;
 }
-

@@ -11,15 +11,17 @@
   margin: 0;
   padding: 0;
   border-radius: 8rpx;
-  background: #202124;
-  color: #fffdf8;
+  border: 0;
+  background: #007aff;
+  color: #ffffff;
   font-size: 42rpx;
   line-height: 72rpx;
+  box-shadow: 0 10rpx 24rpx rgba(0, 122, 255, 0.24);
 }
 
 .birthday-note {
   margin-top: 28rpx;
-  border-left: 8rpx solid #8a6f35;
+  border-left: 6rpx solid #007aff;
 }
 
 .note-title {
@@ -29,7 +31,7 @@
 
 .note-text {
   margin-top: 8rpx;
-  color: #6f6a63;
+  color: #8e8e93;
   font-size: 24rpx;
   line-height: 1.5;
 }
@@ -45,9 +47,9 @@
   flex: 1;
   height: 76rpx;
   padding: 0 24rpx;
-  border: 1rpx solid #dfd6c8;
+  border: 1rpx solid #d1d1d6;
   border-radius: 8rpx;
-  background: #fffdf8;
+  background: rgba(255, 255, 255, 0.96);
   font-size: 28rpx;
 }
 
@@ -57,9 +59,11 @@
   margin: 0;
   padding: 0;
   border-radius: 8rpx;
-  background: #eee6d9;
-  color: #202124;
+  border: 1rpx solid #d1d1d6;
+  background: #ffffff;
+  color: #007aff;
   font-size: 26rpx;
+  font-weight: 700;
   line-height: 76rpx;
 }
 
@@ -68,14 +72,14 @@
 }
 
 .year-label {
-  color: #8a6f35;
+  color: #1c1c1e;
   font-size: 34rpx;
   font-weight: 700;
   margin-bottom: 16rpx;
 }
 
 .line {
-  border-left: 2rpx solid #c9bda8;
+  border-left: 2rpx solid #d1d1d6;
   margin-left: 18rpx;
 }
 
@@ -90,17 +94,19 @@
   top: 30rpx;
   width: 22rpx;
   height: 22rpx;
-  border: 4rpx solid #f5f1e9;
+  border: 4rpx solid #f2f2f7;
   border-radius: 50%;
-  background: #77716a;
+  background: #c7c7cc;
 }
 
 .milestone-dot {
-  background: #8a6f35;
+  background: #007aff;
+  box-shadow: 0 0 0 8rpx rgba(0, 122, 255, 0.14);
 }
 
 .moment-card {
-  padding: 24rpx;
+  padding: 28rpx 26rpx;
+  border-left: 8rpx solid rgba(0, 122, 255, 0.24);
 }
 
 .moment-top {
@@ -112,20 +118,21 @@
 
 .moment-title {
   flex: 1;
-  font-size: 32rpx;
+  color: #1c1c1e;
+  font-size: 34rpx;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .importance {
-  color: #8a6f35;
+  color: #007aff;
   font-size: 22rpx;
   white-space: nowrap;
 }
 
 .location {
   margin-top: 12rpx;
-  color: #4d4943;
+  color: #3a3a3c;
   font-size: 26rpx;
 }
 
@@ -133,9 +140,9 @@
   display: inline-flex;
   margin-top: 14rpx;
   padding: 8rpx 12rpx;
-  border-left: 4rpx solid #8a6f35;
-  background: #f3ecdf;
-  color: #5b5144;
+  border-left: 4rpx solid #007aff;
+  background: #eef5ff;
+  color: #007aff;
   font-size: 24rpx;
 }
 
@@ -143,7 +150,7 @@
   display: -webkit-box;
   margin-top: 12rpx;
   overflow: hidden;
-  color: #4d4943;
+  color: #3a3a3c;
   font-size: 26rpx;
   line-height: 1.6;
   text-overflow: ellipsis;

@@ -9,9 +9,9 @@
   flex: 1;
   height: 76rpx;
   padding: 0 24rpx;
-  border: 1rpx solid #dfd6c8;
+  border: 1rpx solid #d1d1d6;
   border-radius: 8rpx;
-  background: #fffdf8;
+  background: #ffffff;
   font-size: 28rpx;
 }
 
@@ -21,9 +21,10 @@
   margin: 0;
   padding: 0;
   border-radius: 8rpx;
-  background: #202124;
-  color: #fffdf8;
+  background: #007aff;
+  color: #ffffff;
   font-size: 26rpx;
+  font-weight: 700;
   line-height: 76rpx;
 }
 
@@ -44,7 +45,7 @@
 
 .label {
   margin-top: 8rpx;
-  color: #77716a;
+  color: #8e8e93;
   font-size: 24rpx;
 }
 
@@ -57,7 +58,7 @@
   display: -webkit-box;
   margin-top: 12rpx;
   overflow: hidden;
-  color: #4d4943;
+  color: #3a3a3c;
   font-size: 26rpx;
   line-height: 1.6;
   text-overflow: ellipsis;
