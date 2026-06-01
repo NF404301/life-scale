@@ -62,12 +62,12 @@ const state = {
     : "timeline",
   keyword: "",
   selectedId: "",
-  profile: JSON.parse(localStorage.getItem("lifescale-v2-profile") || "null") || {
+  profile: JSON.parse(localStorage.getItem("life-rings-v1-profile") || localStorage.getItem("lifescale-v2-profile") || "null") || {
     nickName: "演示用户",
     birthday: "",
     signature: "人生由一个个刻度组成"
   },
-  moments: JSON.parse(localStorage.getItem("lifescale-v2-moments") || "null") || seedMoments
+  moments: JSON.parse(localStorage.getItem("life-rings-v1-moments") || localStorage.getItem("lifescale-v2-moments") || "null") || seedMoments
 };
 
 const content = document.querySelector("#content");
@@ -97,8 +97,8 @@ const exportTypes = [
 ];
 
 function saveLocal() {
-  localStorage.setItem("lifescale-v2-profile", JSON.stringify(state.profile));
-  localStorage.setItem("lifescale-v2-moments", JSON.stringify(state.moments));
+  localStorage.setItem("life-rings-v1-profile", JSON.stringify(state.profile));
+  localStorage.setItem("life-rings-v1-moments", JSON.stringify(state.moments));
 }
 
 function makeExportFileName(type, date = new Date()) {
@@ -116,12 +116,12 @@ function makeExportFileName(type, date = new Date()) {
     markdown: "archive",
     yearlyMarkdown: "yearly"
   };
-  return `lifescale-${nameMap[type] || "export"}-${stamp}.${extMap[type] || "txt"}`;
+  return `life-rings-${nameMap[type] || "export"}-${stamp}.${extMap[type] || "txt"}`;
 }
 
 function buildBackup(date = new Date()) {
   return {
-    app: "人生刻度",
+    app: "此生年轮",
     version: 1,
     exportedAt: date.toISOString(),
     profile: state.profile,
@@ -165,7 +165,7 @@ function sortedMoments() {
 }
 
 function serializeMarkdown(date = new Date()) {
-  const title = state.profile.nickName ? `${state.profile.nickName}的人生刻度` : "人生刻度档案";
+  const title = state.profile.nickName ? `${state.profile.nickName}的此生年轮` : "此生年轮档案";
   const signature = state.profile.signature ? `\n\n> ${state.profile.signature}` : "";
   const birthday = state.profile.birthday ? `\n- 出生日期：${state.profile.birthday}` : "";
   const body = sortedMoments().map(serializeMomentMarkdown).join("\n\n---\n\n");
@@ -173,7 +173,7 @@ function serializeMarkdown(date = new Date()) {
 }
 
 function serializeYearlyMarkdown(date = new Date()) {
-  const title = state.profile.nickName ? `${state.profile.nickName}的年度回顾` : "人生刻度年度回顾";
+  const title = state.profile.nickName ? `${state.profile.nickName}的年度回顾` : "此生年轮年度回顾";
   const groups = sortedMoments().reduce((bucket, moment) => {
     const year = String(moment.date || "未知年份").slice(0, 4);
     bucket[year] = bucket[year] || [];
@@ -228,6 +228,73 @@ function exportBackup(type = "json") {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
+}
+
+function cleanString(value) {
+  return value === undefined || value === null ? "" : String(value).trim();
+}
+
+function normalizeImportedProfile(profile) {
+  return {
+    nickName: cleanString(profile && profile.nickName),
+    birthday: cleanString(profile && profile.birthday),
+    signature: cleanString(profile && profile.signature)
+  };
+}
+
+function normalizeImportedMoment(moment, index) {
+  const importance = Number(moment && moment.importance);
+  return {
+    id: cleanString(moment && (moment.id || moment._id)) || `import-${Date.now()}-${index}`,
+    title: cleanString(moment && moment.title) || "未命名时刻",
+    date: cleanString(moment && moment.date),
+    location: cleanString(moment && moment.location),
+    description: cleanString(moment && moment.description),
+    tags: Array.isArray(moment && moment.tags) ? moment.tags.map(cleanString).filter(Boolean) : [],
+    occurrenceName: cleanString(moment && moment.occurrenceName),
+    importance: Number.isFinite(importance) ? Math.max(1, Math.min(5, Math.round(importance))) : 3,
+    isMilestone: Boolean(moment && moment.isMilestone)
+  };
+}
+
+function parseBackupImport(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (error) {
+    return { ok: false, message: "JSON 解析失败" };
+  }
+  if (!data || !["此生年轮", "人生刻度"].includes(data.app) || !Array.isArray(data.moments)) {
+    return { ok: false, message: "不是有效的此生年轮 JSON 备份" };
+  }
+  return {
+    ok: true,
+    profile: normalizeImportedProfile(data.profile || {}),
+    moments: data.moments.map(normalizeImportedMoment),
+    exportedAt: data.exportedAt || "",
+    version: data.version || 0
+  };
+}
+
+function importBackupFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const parsed = parseBackupImport(String(reader.result || ""));
+    if (!parsed.ok) {
+      window.alert(parsed.message);
+      return;
+    }
+    const confirmed = window.confirm(`将导入 ${parsed.moments.length} 条历史时刻，并覆盖当前档案和时刻。是否继续？`);
+    if (!confirmed) return;
+    state.profile = parsed.profile;
+    state.moments = parsed.moments;
+    state.selectedId = "";
+    saveLocal();
+    render();
+    window.alert("导入完成");
+  };
+  reader.onerror = () => window.alert("读取备份文件失败");
+  reader.readAsText(file, "utf-8");
 }
 
 function formatDate(value) {
@@ -532,15 +599,15 @@ function renderOverview() {
       <div class="card stat"><div class="num">${milestones}</div><div class="label">关键节点</div></div>
       <div class="card stat"><div class="num">${average}</div><div class="label">平均重要度</div></div>
     </section>
-    <section class="card" style="margin-top: 18px;">
+    <section class="card stack-card">
       <h2 class="section-title">年份分布</h2>
       ${Object.keys(yearMap).map((year) => `<div class="list-row"><span>${year}</span><span class="meta">${yearMap[year]} 件</span></div>`).join("") || '<p class="meta">暂无数据</p>'}
     </section>
-    <section class="card" style="margin-top: 18px;">
+    <section class="card stack-card">
       <h2 class="section-title">标签统计</h2>
       <div class="tags">${Object.keys(tagMap).map((tag) => `<span class="tag">${tag} ${tagMap[tag]}</span>`).join("") || '<span class="meta">暂无标签</span>'}</div>
     </section>
-    <section class="card" style="margin-top: 18px;">
+    <section class="card stack-card">
       <h2 class="section-title">事件次数</h2>
       ${Object.keys(occurrenceMap).map((name) => `<div class="list-row"><span>${name}</span><span class="meta">已发生 ${occurrenceMap[name]} 次</span></div>`).join("") || '<p class="meta">暂无事件序列</p>'}
     </section>
@@ -555,8 +622,8 @@ function renderMap() {
   });
 
   content.innerHTML = Object.keys(groups).map((location) => `
-    <section class="card" style="margin-bottom: 18px;">
-      <h2 class="section-title" style="color: var(--gold);">${location}</h2>
+    <section class="card location-card">
+      <h2 class="section-title location-heading">${location}</h2>
       ${groups[location].map((moment) => `
         <div class="list-row" data-id="${moment.id}">
           <div>
@@ -596,11 +663,13 @@ function renderProgress() {
   content.innerHTML = `
     <section class="progress-hero">
       <div>
-        <div class="hero-kicker">TIME INDEX</div>
+        <div class="hero-kicker">RING INDEX</div>
         <h2 class="hero-title">时间进度</h2>
         <div class="hero-date">${progress.todayText}</div>
       </div>
-      <div class="hero-percent">${progress.year.percent}%</div>
+      <div class="hero-ring">
+        <div class="hero-ring-core">${progress.year.percent}%</div>
+      </div>
     </section>
     <section class="metric-strip">
       <div class="metric"><div class="metric-value">${progress.week.percent}%</div><div class="metric-label">本周</div></div>
@@ -611,7 +680,7 @@ function renderProgress() {
       <section class="card life-card compact-card">
         <div class="progress-head">
           <div>
-            <div class="progress-title">人生刻度</div>
+            <div class="progress-title">此生年轮</div>
             <div class="meta">从 ${lifeScale.birthdayText} 到今天</div>
           </div>
           <div class="progress-number">${lifeScale.ageText}</div>
@@ -635,18 +704,18 @@ function renderProgress() {
               <div class="node-row" data-id="${node.id}">
                 <div>
                   <div class="node-title">${node.title}</div>
-                  <div class="meta">${node.displayDate} · 生命刻度 ${node.position}%</div>
+                  <div class="meta">${node.displayDate} · 年轮位置 ${node.position}%</div>
                 </div>
                 <div class="node-dot"></div>
               </div>
             `).join("")}
           </div>
-        ` : '<div class="empty" style="padding: 24px 0 4px;">还没有关键节点落在生命刻度上。</div>'}
+        ` : '<div class="empty compact">还没有关键节点落在年轮上。</div>'}
       </section>
     ` : `
       <section class="card life-card compact-card">
-        <div class="progress-title">人生刻度</div>
-        <p class="summary">填写出生日期后，可以查看已度过的年、月、周、天，以及关键节点在生命刻度上的位置。</p>
+        <div class="progress-title">此生年轮</div>
+        <p class="summary">填写出生日期后，可以查看已度过的年、月、周、天，以及关键节点在年轮上的位置。</p>
         <button class="secondary profile-action" id="goProfileFromLife">去填写生日</button>
       </section>
     `}
@@ -680,7 +749,7 @@ function renderProgress() {
             </div>
           `).join("")}
         </div>
-      ` : '<div class="empty" style="padding: 34px 0 12px;">过去的今天暂时没有记录。</div>'}
+      ` : '<div class="empty today-compact">过去的今天暂时没有记录。</div>'}
     </section>
   `;
 }
@@ -694,11 +763,11 @@ function renderProfile() {
       <button class="primary" id="saveProfile">保存档案</button>
       <button class="secondary" id="skipBirthday">暂时跳过生日</button>
     </section>
-    <section class="card" style="margin-top: 18px;">
+    <section class="card stack-card">
       <h2 class="section-title">隐私状态</h2>
       <p class="summary">当前版本不提供公开分享。微信云数据库建议设置为仅创建者可读写。</p>
     </section>
-    <section class="card" style="margin-top: 18px;">
+    <section class="card stack-card">
       <h2 class="section-title">数据备份</h2>
       <p class="summary">按不同用途导出档案。所有导出文件都不包含微信 openid。</p>
       <div class="export-list">
@@ -709,6 +778,12 @@ function renderProfile() {
           </button>
         `).join("")}
       </div>
+    </section>
+    <section class="card stack-card">
+      <h2 class="section-title">导入恢复</h2>
+      <p class="summary">选择完整 JSON 备份文件导入。导入会覆盖当前档案和全部历史时刻，请先确认已有数据已备份。</p>
+      <input class="hidden-file" id="importBackupFile" type="file" accept="application/json,.json" />
+      <button class="danger profile-action" id="chooseImportBackup">导入 JSON 备份</button>
     </section>
   `;
 }
@@ -731,7 +806,7 @@ function renderDetail(id) {
       ${moment.occurrenceText ? `<div class="list-row"><span>事件次数</span><span>${moment.occurrenceText}</span></div>` : ""}
       <div class="tags">${moment.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>
     </section>
-    <section class="card" style="margin-top: 18px;">
+    <section class="card stack-card">
       <p class="summary">${moment.description || "暂无正文记录。"}</p>
     </section>
     <div class="detail-actions">
@@ -835,6 +910,10 @@ content.addEventListener("click", (event) => {
     if (event.target.id === "goProfileFromLife") {
       setView("profile");
     }
+    if (event.target.id === "chooseImportBackup") {
+      const input = document.querySelector("#importBackupFile");
+      if (input) input.click();
+    }
     const exportButton = event.target.closest("[data-export-type]");
     if (exportButton) {
       exportBackup(exportButton.dataset.exportType);
@@ -854,6 +933,14 @@ content.addEventListener("click", (event) => {
   }
   state.selectedId = card.dataset.id;
   render();
+});
+
+content.addEventListener("change", (event) => {
+  if (event.target.id !== "importBackupFile") return;
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  importBackupFile(file);
+  event.target.value = "";
 });
 
 form.addEventListener("submit", (event) => {

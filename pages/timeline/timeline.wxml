@@ -1,8 +1,14 @@
 <view class="page timeline-page">
   <view class="header">
-    <view>
-      <view class="page-title">人生刻度</view>
-      <view class="page-subtitle">按时间保存个人重要历史时刻</view>
+    <view class="brand-copy">
+      <view class="eyebrow">PRIVATE RING ARCHIVE</view>
+      <view class="page-title">此生年轮</view>
+      <view class="page-subtitle">把重要时刻刻进自己的时间截面</view>
+    </view>
+    <view class="ring-dial" aria-hidden="true">
+      <view class="ring-core">
+        <view class="ring-mark">今</view>
+      </view>
     </view>
     <button class="add-button" bindtap="goCreate">＋</button>
   </view>

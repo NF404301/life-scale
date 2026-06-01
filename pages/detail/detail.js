@@ -50,7 +50,7 @@ Page({
     wx.showModal({
       title: "删除时刻",
       content: "删除后不可恢复，是否继续？",
-      confirmColor: "#ff3b30",
+      confirmColor: "#943e34",
       success: async (result) => {
         if (!result.confirm) return;
         await deleteMoment(this.data.id);

@@ -45,6 +45,12 @@
     </view>
   </view>
 
+  <view class="archive-card section import-card">
+    <view class="privacy-title">导入恢复</view>
+    <view class="privacy-text">选择完整 JSON 备份文件导入。导入会覆盖当前档案和全部历史时刻，请先确认已有数据已备份。</view>
+    <button class="danger-button import-button" loading="{{importing}}" bindtap="chooseImportFile">导入 JSON 备份</button>
+  </view>
+
   <view class="section">
     <button class="primary-button" loading="{{saving}}" bindtap="save">保存档案</button>
   </view>

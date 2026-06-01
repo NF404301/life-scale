@@ -1,4 +1,6 @@
 const BACKUP_VERSION = 1;
+const APP_NAME = "此生年轮";
+const LEGACY_APP_NAMES = ["人生刻度"];
 const EXPORT_TYPES = [
   {
     id: "json",
@@ -22,6 +24,12 @@ const EXPORT_TYPES = [
   }
 ];
 
+const IMPORT_RESULT = {
+  ok: "ok",
+  invalidJson: "invalidJson",
+  invalidFormat: "invalidFormat"
+};
+
 function pad(value) {
   return `${value}`.padStart(2, "0");
 }
@@ -39,7 +47,7 @@ function formatStamp(date = new Date()) {
 }
 
 function makeBackupFileName(date = new Date()) {
-  return `lifescale-backup-${formatStamp(date)}.json`;
+  return `life-rings-backup-${formatStamp(date)}.json`;
 }
 
 function makeExportFileName(type, date = new Date()) {
@@ -57,7 +65,7 @@ function makeExportFileName(type, date = new Date()) {
     yearlyMarkdown: "yearly"
   };
 
-  return `lifescale-${nameMap[type] || "export"}-${stamp}.${extMap[type] || "txt"}`;
+  return `life-rings-${nameMap[type] || "export"}-${stamp}.${extMap[type] || "txt"}`;
 }
 
 function stripPrivateCloudFields(record) {
@@ -66,9 +74,82 @@ function stripPrivateCloudFields(record) {
   return rest;
 }
 
+function cleanString(value) {
+  return value === undefined || value === null ? "" : String(value).trim();
+}
+
+function clampImportance(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return 3;
+  return Math.max(1, Math.min(5, Math.round(number)));
+}
+
+function normalizeImportedProfile(profile) {
+  return {
+    nickName: cleanString(profile && profile.nickName),
+    birthday: cleanString(profile && profile.birthday),
+    signature: cleanString(profile && profile.signature)
+  };
+}
+
+function normalizeImportedMoment(moment) {
+  return {
+    title: cleanString(moment && moment.title) || "未命名时刻",
+    date: cleanString(moment && moment.date),
+    location: cleanString(moment && moment.location),
+    description: cleanString(moment && moment.description),
+    tags: Array.isArray(moment && moment.tags)
+      ? moment.tags.map(cleanString).filter(Boolean)
+      : [],
+    occurrenceName: cleanString(moment && moment.occurrenceName),
+    importance: clampImportance(moment && moment.importance),
+    isMilestone: Boolean(moment && moment.isMilestone)
+  };
+}
+
+function parseBackupText(text) {
+  try {
+    return {
+      status: IMPORT_RESULT.ok,
+      data: JSON.parse(text)
+    };
+  } catch (error) {
+    return {
+      status: IMPORT_RESULT.invalidJson,
+      error
+    };
+  }
+}
+
+function isSupportedBackupApp(appName) {
+  return appName === APP_NAME || LEGACY_APP_NAMES.includes(appName);
+}
+
+function validateBackupData(data) {
+  if (!data || !isSupportedBackupApp(data.app) || !Array.isArray(data.moments)) {
+    return {
+      status: IMPORT_RESULT.invalidFormat
+    };
+  }
+
+  return {
+    status: IMPORT_RESULT.ok,
+    profile: normalizeImportedProfile(data.profile || {}),
+    moments: data.moments.map(normalizeImportedMoment),
+    exportedAt: data.exportedAt || "",
+    version: data.version || 0
+  };
+}
+
+function parseBackupImport(text) {
+  const parsed = parseBackupText(text);
+  if (parsed.status !== IMPORT_RESULT.ok) return parsed;
+  return validateBackupData(parsed.data);
+}
+
 function buildBackup(profile, moments, date = new Date()) {
   return {
-    app: "人生刻度",
+    app: APP_NAME,
     version: BACKUP_VERSION,
     exportedAt: date.toISOString(),
     profile: stripPrivateCloudFields(profile),
@@ -128,7 +209,7 @@ function serializeMomentMarkdown(moment) {
 }
 
 function serializeMarkdown(profile, moments, date = new Date()) {
-  const title = profile && profile.nickName ? `${profile.nickName}的人生刻度` : "人生刻度档案";
+  const title = profile && profile.nickName ? `${profile.nickName}的此生年轮` : "此生年轮档案";
   const signature = profile && profile.signature ? `\n\n> ${profile.signature}` : "";
   const birthday = profile && profile.birthday ? `\n- 出生日期：${profile.birthday}` : "";
   const body = moments.map(serializeMomentMarkdown).join("\n\n---\n\n");
@@ -153,7 +234,7 @@ function groupMomentsByYear(moments) {
 }
 
 function serializeYearlyMarkdown(profile, moments, date = new Date()) {
-  const title = profile && profile.nickName ? `${profile.nickName}的年度回顾` : "人生刻度年度回顾";
+  const title = profile && profile.nickName ? `${profile.nickName}的年度回顾` : "此生年轮年度回顾";
   const groups = groupMomentsByYear(moments);
   const years = Object.keys(groups).sort((a, b) => b.localeCompare(a));
   const body = years.map((year) => {
@@ -219,7 +300,9 @@ module.exports = {
   buildBackup,
   buildExport,
   EXPORT_TYPES,
+  IMPORT_RESULT,
   makeBackupFileName,
   makeExportFileName,
+  parseBackupImport,
   serializeBackup
 };

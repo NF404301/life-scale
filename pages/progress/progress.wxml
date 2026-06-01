@@ -2,11 +2,13 @@
   <view wx:if="{{progress}}" class="section">
     <view class="progress-hero">
       <view>
-        <view class="hero-kicker">TIME INDEX</view>
+        <view class="hero-kicker">RING INDEX</view>
         <view class="hero-title">时间进度</view>
         <view class="hero-date">{{progress.todayText}}</view>
       </view>
-      <view class="hero-percent">{{progress.year.percent}}%</view>
+      <view class="hero-ring">
+        <view class="hero-ring-core">{{progress.year.percent}}%</view>
+      </view>
     </view>
 
     <view class="metric-strip">
@@ -27,7 +29,7 @@
     <view wx:if="{{lifeScale && lifeScale.hasBirthday}}" class="archive-card life-card compact-card">
       <view class="card-head">
         <view>
-          <view class="progress-title">人生刻度</view>
+          <view class="progress-title">此生年轮</view>
           <view class="meta">从 {{lifeScale.birthdayText}} 到今天</view>
         </view>
         <view class="progress-number">{{lifeScale.ageText}}</view>
@@ -74,17 +76,17 @@
         <view wx:for="{{lifeScale.nodes}}" wx:key="id" class="node-row" data-id="{{item.id}}" bindtap="goDetail">
           <view>
             <view class="node-title">{{item.title}}</view>
-            <view class="meta">{{item.displayDate}} · 生命刻度 {{item.position}}%</view>
+            <view class="meta">{{item.displayDate}} · 年轮位置 {{item.position}}%</view>
           </view>
           <view class="node-dot"></view>
         </view>
       </view>
-      <view wx:else class="today-empty">还没有关键节点落在生命刻度上。</view>
+      <view wx:else class="today-empty">还没有关键节点落在年轮上。</view>
     </view>
 
     <view wx:elif="{{lifeScale}}" class="archive-card life-card compact-card">
-      <view class="progress-title">人生刻度</view>
-      <view class="privacy-text">填写出生日期后，可以查看已度过的年、月、周、天，以及关键节点在生命刻度上的位置。</view>
+      <view class="progress-title">此生年轮</view>
+      <view class="privacy-text">填写出生日期后，可以查看已度过的年、月、周、天，以及关键节点在年轮上的位置。</view>
       <button class="secondary-button life-profile-button" bindtap="goProfile">去填写生日</button>
     </view>
 

@@ -1,6 +1,6 @@
 <view class="page">
   <view class="page-title">人生概览</view>
-  <view class="page-subtitle">{{profile && profile.signature ? profile.signature : '一份按时间整理的个人生命档案'}}</view>
+  <view class="page-subtitle">{{profile && profile.signature ? profile.signature : '一份按时间整理的私人年轮档案'}}</view>
 
   <view wx:if="{{stats}}" class="stats-grid section">
     <view class="archive-card stat">

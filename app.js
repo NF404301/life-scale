@@ -15,7 +15,7 @@ App({
     }
 
     wx.cloud.init({
-      // TODO: 替换为你的微信云开发环境 ID，例如 "lifescale-xxxxxx"。
+      // TODO: 替换为你的微信云开发环境 ID，例如 "life-rings-xxxxxx"。
       env: "replace-with-your-cloud-env-id",
       traceUser: true
     });
@@ -32,4 +32,3 @@ App({
     }
   }
 });
-

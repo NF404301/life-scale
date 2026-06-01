@@ -1,5 +1,6 @@
 const db = wx.cloud.database();
 const _ = db.command;
+const PAGE_SIZE = 20;
 
 function now() {
   return db.serverDate();
@@ -50,8 +51,22 @@ async function listMoments(filters = {}) {
     });
   }
 
-  const result = await query.orderBy("date", "desc").orderBy("createdAt", "desc").get();
-  return result.data;
+  const moments = [];
+  let page = 0;
+
+  while (true) {
+    const result = await query
+      .orderBy("date", "desc")
+      .orderBy("createdAt", "desc")
+      .skip(page * PAGE_SIZE)
+      .limit(PAGE_SIZE)
+      .get();
+    moments.push(...result.data);
+    if (result.data.length < PAGE_SIZE) break;
+    page += 1;
+  }
+
+  return moments;
 }
 
 async function getMoment(id) {
@@ -97,12 +112,20 @@ async function deleteMoment(id) {
   await db.collection("moments").doc(id).remove();
 }
 
+async function replaceAllMoments(moments) {
+  const current = await listMoments();
+
+  await Promise.all(current.map((moment) => deleteMoment(moment._id)));
+  await Promise.all(moments.map((moment) => createMoment(moment)));
+}
+
 module.exports = {
   createMoment,
   deleteMoment,
   getMoment,
   getProfile,
   listMoments,
+  replaceAllMoments,
   saveProfile,
   updateMoment
 };

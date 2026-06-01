@@ -1,39 +1,37 @@
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16rpx;
+  gap: 14rpx;
 }
 
 .stat {
-  padding: 24rpx 12rpx;
+  padding: 26rpx 10rpx;
   text-align: center;
 }
 
 .num {
-  color: #1c1c1e;
+  color: #6f4518;
   font-size: 42rpx;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .label {
   margin-top: 8rpx;
-  color: #8e8e93;
+  color: #8a7655;
   font-size: 22rpx;
 }
 
 .section-title {
-  margin-bottom: 18rpx;
-  color: #1c1c1e;
-  font-size: 30rpx;
-  font-weight: 700;
+  margin-bottom: 20rpx;
 }
 
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 72rpx;
-  border-bottom: 1rpx solid #e5e5ea;
+  min-height: 84rpx;
+  border-bottom: 1rpx solid #dbc69f;
+  color: #22170f;
   font-size: 28rpx;
 }
 
@@ -42,6 +40,11 @@
 }
 
 .small-empty {
-  color: #8e8e93;
+  color: #8a7655;
   font-size: 26rpx;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
 }

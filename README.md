@@ -1,4 +1,4 @@
-# 人生刻度
+# 此生年轮
 
 一个严肃、克制的个人重要历史时刻微信小程序。用户通过微信登录后，只能管理自己的生命事件，数据保存在微信云开发数据库。
 
@@ -15,9 +15,10 @@
 - 支持事件序列，自动统计“第几次获得成就 / 第几次发生某个事件”
 - 人生概览
 - 周、月、年方格进度
-- 人生刻度视图：统计已度过的年、月、周、天，并展示关键节点在生命刻度上的位置
+- 此生年轮视图：统计已度过的年、月、周、天，并展示关键节点在年轮上的位置
 - 同月同日历史事件回望：查看过去年份在相同月日记录的事件
 - 多类型导出：完整 JSON 备份、历史时刻 CSV、Markdown 档案、年度 Markdown，均不包含微信 openid
+- 导入恢复：支持导入完整 JSON 备份，覆盖当前档案和历史时刻
 - 人生地图文字版
 - 年度回顾
 
@@ -26,12 +27,12 @@
 - `app.js` / `app.json` / `app.wxss`：小程序入口、页面注册、全局样式。
 - `pages/timeline`：时间轴首页，支持标题和正文搜索。
 - `pages/overview`：总数、关键节点、年份、标签和事件序列统计。
-- `pages/progress`：周、月、年进度、人生刻度视图，以及同月同日的历史事件回望。
+- `pages/progress`：周、月、年进度、此生年轮视图，以及同月同日的历史事件回望。
 - `pages/map`：按地点聚合的文字版人生地图。
-- `pages/profile`：昵称、生日、签名管理；生日可跳过；支持导出 JSON 备份。
+- `pages/profile`：昵称、生日、签名管理；生日可跳过；支持多类型导出和 JSON 导入恢复。
 - `pages/detail` / `pages/editor` / `pages/yearly`：详情、编辑和年度回顾。
 - `services/db.js`：所有云数据库读写入口。
-- `utils/date.js` / `utils/progress.js` / `utils/life-scale.js` / `utils/backup.js`：日期、年龄、事件序列、进度、人生刻度和备份计算。
+- `utils/date.js` / `utils/progress.js` / `utils/life-scale.js` / `utils/backup.js`：日期、年龄、事件序列、进度、此生年轮、备份导出和导入校验。
 - `cloudfunctions/login`：返回当前微信用户 openid 的云函数。
 - `preview/`：不依赖微信开发者工具的静态交互预览。
 

@@ -1,37 +1,118 @@
 .header {
+  position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 24rpx;
+  min-height: 260rpx;
+  padding: 38rpx 30rpx;
+  border-radius: 8rpx;
+  background:
+    radial-gradient(circle at 76% 30%, rgba(201, 155, 85, 0.3), rgba(201, 155, 85, 0) 190rpx),
+    linear-gradient(135deg, #fff7e8, #ead7b4 72%);
+  overflow: hidden;
+  box-shadow: 0 24rpx 56rpx rgba(75, 48, 19, 0.14);
+}
+
+.header::after {
+  position: absolute;
+  right: -76rpx;
+  top: -70rpx;
+  width: 280rpx;
+  height: 280rpx;
+  border: 2rpx solid rgba(214, 164, 82, 0.2);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 30rpx rgba(214, 164, 82, 0.06),
+    0 0 0 62rpx rgba(214, 164, 82, 0.04),
+    0 0 0 96rpx rgba(214, 164, 82, 0.025);
+  content: "";
+}
+
+.brand-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.eyebrow {
+  margin-bottom: 12rpx;
+  color: #c99b55;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.header .page-title {
+  color: #22170f;
+  font-size: 56rpx;
+}
+
+.header .page-subtitle {
+  color: #7b694c;
+}
+
+.ring-dial {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128rpx;
+  height: 128rpx;
+  border: 2rpx solid rgba(214, 164, 82, 0.42);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.52) 0 20rpx, transparent 22rpx),
+    radial-gradient(circle, transparent 0 40rpx, rgba(111, 69, 24, 0.18) 42rpx, transparent 45rpx),
+    rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 0 12rpx rgba(214, 164, 82, 0.06);
+}
+
+.ring-core {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 50%;
+  background: #c99b55;
+  color: #21160e;
+  font-size: 24rpx;
+  font-weight: 800;
 }
 
 .add-button {
-  width: 76rpx;
-  height: 76rpx;
+  position: absolute;
+  right: 30rpx;
+  top: 34rpx;
+  z-index: 2;
+  width: 88rpx;
+  height: 88rpx;
   margin: 0;
   padding: 0;
   border-radius: 8rpx;
   border: 0;
-  background: #007aff;
-  color: #ffffff;
+  background: #22170f;
+  color: #fffaf0;
   font-size: 42rpx;
-  line-height: 72rpx;
-  box-shadow: 0 10rpx 24rpx rgba(0, 122, 255, 0.24);
+  line-height: 84rpx;
+  box-shadow: 0 12rpx 28rpx rgba(0, 0, 0, 0.18);
 }
 
 .birthday-note {
   margin-top: 28rpx;
-  border-left: 6rpx solid #007aff;
+  border-left: 6rpx solid #c99b55;
 }
 
 .note-title {
+  color: #22170f;
   font-size: 30rpx;
   font-weight: 700;
 }
 
 .note-text {
   margin-top: 8rpx;
-  color: #8e8e93;
+  color: #78643f;
   font-size: 24rpx;
   line-height: 1.5;
 }
@@ -45,26 +126,27 @@
 
 .search-row input {
   flex: 1;
-  height: 76rpx;
+  height: 88rpx;
   padding: 0 24rpx;
-  border: 1rpx solid #d1d1d6;
+  border: 1rpx solid #b8893c;
   border-radius: 8rpx;
-  background: rgba(255, 255, 255, 0.96);
+  background: #fff6e5;
+  color: #22170f;
   font-size: 28rpx;
 }
 
 .search-row button {
-  width: 132rpx;
-  height: 76rpx;
+  width: 144rpx;
+  height: 88rpx;
   margin: 0;
   padding: 0;
   border-radius: 8rpx;
-  border: 1rpx solid #d1d1d6;
-  background: #ffffff;
-  color: #007aff;
+  border: 1rpx solid #b8893c;
+  background: #f3dfb8;
+  color: #5b3714;
   font-size: 26rpx;
   font-weight: 700;
-  line-height: 76rpx;
+  line-height: 88rpx;
 }
 
 .year-group {
@@ -72,14 +154,24 @@
 }
 
 .year-label {
-  color: #1c1c1e;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  color: #22170f;
   font-size: 34rpx;
-  font-weight: 700;
+  font-weight: 800;
   margin-bottom: 16rpx;
 }
 
+.year-label::after {
+  width: 64rpx;
+  height: 2rpx;
+  background: #8d6d39;
+  content: "";
+}
+
 .line {
-  border-left: 2rpx solid #d1d1d6;
+  border-left: 2rpx solid #8d6d39;
   margin-left: 18rpx;
 }
 
@@ -94,19 +186,19 @@
   top: 30rpx;
   width: 22rpx;
   height: 22rpx;
-  border: 4rpx solid #f2f2f7;
+  border: 4rpx solid #efe5d3;
   border-radius: 50%;
-  background: #c7c7cc;
+  background: #8d6d39;
 }
 
 .milestone-dot {
-  background: #007aff;
-  box-shadow: 0 0 0 8rpx rgba(0, 122, 255, 0.14);
+  background: #c99b55;
+  box-shadow: 0 0 0 8rpx rgba(201, 155, 85, 0.18);
 }
 
 .moment-card {
   padding: 28rpx 26rpx;
-  border-left: 8rpx solid rgba(0, 122, 255, 0.24);
+  border-left: 8rpx solid rgba(111, 69, 24, 0.46);
 }
 
 .moment-top {
@@ -118,21 +210,21 @@
 
 .moment-title {
   flex: 1;
-  color: #1c1c1e;
+  color: #22170f;
   font-size: 34rpx;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.35;
 }
 
 .importance {
-  color: #007aff;
+  color: #6f4518;
   font-size: 22rpx;
   white-space: nowrap;
 }
 
 .location {
   margin-top: 12rpx;
-  color: #3a3a3c;
+  color: #493820;
   font-size: 26rpx;
 }
 
@@ -140,9 +232,9 @@
   display: inline-flex;
   margin-top: 14rpx;
   padding: 8rpx 12rpx;
-  border-left: 4rpx solid #007aff;
-  background: #eef5ff;
-  color: #007aff;
+  border-left: 4rpx solid #9f6b24;
+  background: #ead39d;
+  color: #5b3714;
   font-size: 24rpx;
 }
 
@@ -150,7 +242,7 @@
   display: -webkit-box;
   margin-top: 12rpx;
   overflow: hidden;
-  color: #3a3a3c;
+  color: #493820;
   font-size: 26rpx;
   line-height: 1.6;
   text-overflow: ellipsis;

@@ -3,7 +3,7 @@
   justify-content: space-between;
   gap: 24rpx;
   padding: 18rpx 0;
-  border-bottom: 1rpx solid #e5e5ea;
+  border-bottom: 1rpx solid #dbc69f;
 }
 
 .field:last-child {
@@ -11,23 +11,23 @@
 }
 
 .label {
-  color: #8e8e93;
+  color: #8a7655;
   font-size: 26rpx;
 }
 
 .value {
   flex: 1;
-  color: #1c1c1e;
+  color: #22170f;
   font-size: 28rpx;
   text-align: right;
 }
 
 .star {
-  color: #007aff;
+  color: #6f4518;
 }
 
 .body {
-  color: #3a3a3c;
+  color: #493820;
   font-size: 30rpx;
   line-height: 1.75;
   white-space: pre-wrap;

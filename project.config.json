@@ -1,5 +1,5 @@
 {
-  "description": "人生刻度微信小程序",
+  "description": "此生年轮微信小程序",
   "packOptions": {
     "ignore": []
   },
@@ -44,9 +44,8 @@
   "compileType": "miniprogram",
   "libVersion": "latest",
   "appid": "touristappid",
-  "projectname": "lifescale",
+  "projectname": "life-rings",
   "cloudfunctionRoot": "cloudfunctions/",
   "miniprogramRoot": "./",
   "condition": {}
 }
-

@@ -1,10 +1,10 @@
 .form {
-  padding: 4rpx 28rpx 6rpx;
+  padding: 4rpx 28rpx 8rpx;
 }
 
 .form-item {
   padding: 26rpx 0;
-  border-bottom: 1rpx solid #e5e5ea;
+  border-bottom: 1rpx solid #dbc69f;
 }
 
 .form-item:last-child {
@@ -13,17 +13,18 @@
 
 .form-label {
   margin-bottom: 14rpx;
-  color: #3a3a3c;
+  color: #493820;
   font-size: 26rpx;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 input,
 textarea,
 .picker-value {
   width: 100%;
-  min-height: 64rpx;
-  color: #1c1c1e;
+  min-height: 88rpx;
+  padding: 18rpx 0;
+  color: #22170f;
   font-size: 30rpx;
   line-height: 1.5;
 }
@@ -34,24 +35,26 @@ textarea {
 
 .skip {
   width: 180rpx;
-  height: 58rpx;
+  height: 88rpx;
   margin: 14rpx 0 0;
   padding: 0;
-  border-radius: 6rpx;
-  background: #ffffff;
-  color: #007aff;
+  border: 1rpx solid #b8893c;
+  border-radius: 8rpx;
+  background: #f3dfb8;
+  color: #5b3714;
   font-size: 24rpx;
-  line-height: 58rpx;
+  line-height: 88rpx;
 }
 
 .privacy-title {
+  color: #22170f;
   font-size: 30rpx;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .privacy-text {
   margin-top: 8rpx;
-  color: #8e8e93;
+  color: #8a7655;
   font-size: 26rpx;
   line-height: 1.6;
 }
@@ -66,22 +69,22 @@ textarea {
   width: 100%;
   margin: 0;
   padding: 20rpx 22rpx;
-  border: 1rpx solid #e5e5ea;
+  border: 1rpx solid #dbc69f;
   border-radius: 8rpx;
-  background: #f9f9fb;
-  color: #1c1c1e;
+  background: #f3dfb8;
+  color: #22170f;
   line-height: 1.4;
   text-align: left;
 }
 
 .export-title {
   font-size: 28rpx;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .export-desc {
   margin-top: 6rpx;
-  color: #8e8e93;
+  color: #8a7655;
   font-size: 23rpx;
   line-height: 1.45;
 }

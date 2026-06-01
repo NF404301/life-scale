@@ -48,7 +48,7 @@
         <view class="form-label">关键节点</view>
         <view class="hint">用于概览和年度回顾重点统计</view>
       </view>
-      <switch checked="{{isMilestone}}" bindchange="onMilestoneChange" color="#007aff" />
+      <switch checked="{{isMilestone}}" bindchange="onMilestoneChange" color="#6f4518" />
     </view>
   </view>
 

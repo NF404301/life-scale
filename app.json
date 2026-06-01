@@ -10,16 +10,16 @@
     "pages/yearly/yearly"
   ],
   "window": {
-    "navigationBarTitleText": "人生刻度",
-    "navigationBarBackgroundColor": "#f2f2f7",
+    "navigationBarTitleText": "此生年轮",
+    "navigationBarBackgroundColor": "#efe5d3",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f2f2f7",
+    "backgroundColor": "#efe5d3",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#8e8e93",
-    "selectedColor": "#007aff",
-    "backgroundColor": "#ffffff",
+    "color": "#8a7655",
+    "selectedColor": "#6f4518",
+    "backgroundColor": "#f7ecd3",
     "borderStyle": "black",
     "list": [
       {
